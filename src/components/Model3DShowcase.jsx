@@ -149,6 +149,109 @@ const Model3DShowcase = ({
           }
         }
 
+      } else if (type === 'padel') {
+        // Padel Court Net & Buffer Surround
+        const width = 5.0;
+        const height = 1.4;
+        const depth = 3.5;
+
+        const postRadius = 0.06;
+        const postGeo = new THREE.CylinderGeometry(postRadius, postRadius, height, 16);
+
+        // Posts
+        const leftPost = new THREE.Mesh(postGeo, postMaterial);
+        leftPost.position.set(-width / 2, height / 2, 0);
+        goalGroup.add(leftPost);
+
+        const rightPost = new THREE.Mesh(postGeo, postMaterial);
+        rightPost.position.set(width / 2, height / 2, 0);
+        goalGroup.add(rightPost);
+
+        // Top White Band
+        const headbandGeo = new THREE.CylinderGeometry(0.04, 0.04, width, 16);
+        const headbandMat = new THREE.MeshStandardMaterial({ color: 0xffffff });
+        const headband = new THREE.Mesh(headbandGeo, headbandMat);
+        headband.rotation.z = Math.PI / 2;
+        headband.position.set(0, height * 0.7, 0);
+        goalGroup.add(headband);
+
+        // Court Net
+        const courtNetGeo = new THREE.BoxGeometry(width, height * 0.7, 0.05, 28, 12, 2);
+        const courtNet = new THREE.Mesh(courtNetGeo, netMaterial);
+        courtNet.position.set(0, (height * 0.7) / 2, 0);
+        goalGroup.add(courtNet);
+
+        // Glass Buffer Frame
+        const glassMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, transparent: true, opacity: 0.18, roughness: 0.1 });
+        const glassGeo = new THREE.BoxGeometry(width + 0.8, height * 1.8, depth, 1, 1, 1);
+        const glassMesh = new THREE.Mesh(glassGeo, glassMat);
+        glassMesh.position.set(0, (height * 1.8) / 2, 0);
+        goalGroup.add(glassMesh);
+
+      } else if (type === 'golf') {
+        // Golf Simulator Bay / Driving Cage Frame
+        const width = 4.0;
+        const height = 3.2;
+        const depth = 3.5;
+
+        const frameMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.9 });
+        const cageGeo = new THREE.BoxGeometry(width, height, depth, 24, 20, 24);
+        const cageNet = new THREE.Mesh(cageGeo, netMaterial);
+        cageNet.position.set(0, height / 2, -depth / 2);
+        goalGroup.add(cageNet);
+
+        // Target Impact Screen
+        const screenMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.8 });
+        const screenGeo = new THREE.BoxGeometry(width * 0.88, height * 0.85, 0.04);
+        const screen = new THREE.Mesh(screenGeo, screenMat);
+        screen.position.set(0, height / 2, -depth + 0.05);
+        goalGroup.add(screen);
+
+        // Corner Masts
+        for (let x of [-width/2, width/2]) {
+          for (let z of [0, -depth]) {
+            const poleGeo = new THREE.CylinderGeometry(0.06, 0.06, height, 12);
+            const pole = new THREE.Mesh(poleGeo, frameMat);
+            pole.position.set(x, height/2, z);
+            goalGroup.add(pole);
+          }
+        }
+
+      } else if (type === 'safety') {
+        // Heavy Industrial Fall Arrest Scaffolding Rig
+        const width = 5.0;
+        const height = 3.2;
+        const depth = 4.0;
+
+        const steelMat = new THREE.MeshStandardMaterial({ color: 0xeab308, metalness: 0.7 }); // High-Vis Hazard Yellow
+        
+        // Safety Catch Net with deep sag
+        const safetyNetGeo = new THREE.BoxGeometry(width, 0.5, depth, 22, 6, 18);
+        const safetyNet = new THREE.Mesh(safetyNetGeo, netMaterial);
+        safetyNet.position.set(0, 1.3, 0);
+        goalGroup.add(safetyNet);
+
+        // 4 Scaffolding Columns
+        for (let x of [-width/2, width/2]) {
+          for (let z of [-depth/2, depth/2]) {
+            const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, height, 12), steelMat);
+            pole.position.set(x, height/2, z);
+            goalGroup.add(pole);
+          }
+        }
+
+        // Horizontal perimeter beams
+        const beamMat = new THREE.MeshStandardMaterial({ color: 0x475569 });
+        const frontBeam = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, width, 12), beamMat);
+        frontBeam.rotation.z = Math.PI / 2;
+        frontBeam.position.set(0, 1.3, depth/2);
+        goalGroup.add(frontBeam);
+
+        const backBeam = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, width, 12), beamMat);
+        backBeam.rotation.z = Math.PI / 2;
+        backBeam.position.set(0, 1.3, -depth/2);
+        goalGroup.add(backBeam);
+
       } else {
         // Hockey Goal Frame
         const width = 3.66 / 2;

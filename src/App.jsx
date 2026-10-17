@@ -6,6 +6,7 @@ import ProductDetailPage from './components/ProductDetailPage';
 import Model3DShowcase from './components/Model3DShowcase';
 import ExportShowcase from './components/ExportShowcase';
 import QuoteModal from './components/QuoteModal';
+import Configurator from './components/Configurator';
 import Footer from './components/Footer';
 import { PRODUCTS } from './data/products';
 
@@ -40,7 +41,7 @@ function App() {
   const navigateToProduct = (productId) => {
     const exists = PRODUCTS.some(p => p.id === productId);
     if (exists) {
-      window.location.hash = `product/${productId}`;
+      window.location.hash = `#product/${productId}`;
       setActiveProductId(productId);
       setCurrentView('product');
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -71,6 +72,24 @@ function App() {
     }
   };
 
+  const navigateToConfigurator = () => {
+    if (currentView !== 'home') {
+      window.location.hash = '';
+      setCurrentView('home');
+      setTimeout(() => {
+        const configEl = document.getElementById('configurator');
+        if (configEl) {
+          configEl.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 100);
+    } else {
+      const configEl = document.getElementById('configurator');
+      if (configEl) {
+        configEl.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  };
+
   const handleOpenQuote = (customData = null) => {
     setQuotePrefilledData(customData);
     setIsQuoteOpen(true);
@@ -87,6 +106,7 @@ function App() {
         onNavigateHome={navigateToHome}
         onNavigateCatalog={navigateToCatalog}
         onNavigateProduct={navigateToProduct}
+        onNavigateConfigurator={navigateToConfigurator}
         currentView={currentView}
       />
 
@@ -98,6 +118,7 @@ function App() {
             <HeroSection 
               onOpenQuote={() => handleOpenQuote()}
               onExploreCatalog={navigateToCatalog}
+              onNavigateProduct={navigateToProduct}
             />
 
             {/* 2. Interactive Product Catalog (Bright White Alternate Section) */}
@@ -106,7 +127,12 @@ function App() {
               onOpenQuoteWithProduct={(prodData) => handleOpenQuote(prodData)}
             />
 
-            {/* 3. Global Manufacturing & Export Showcase (Original Dark Section) */}
+            {/* 3. Live Net Specification Configurator (Custom CAD & Twine Visualizer) */}
+            <Configurator 
+              onOpenQuoteWithSpec={(specData) => handleOpenQuote(specData)}
+            />
+
+            {/* 4. Global Manufacturing & Export Showcase (Original Dark Section) */}
             <ExportShowcase />
           </>
         ) : (
@@ -126,6 +152,7 @@ function App() {
         onOpenQuote={() => handleOpenQuote()}
         onNavigateProduct={navigateToProduct}
         onNavigateHome={navigateToHome}
+        onNavigateConfigurator={navigateToConfigurator}
       />
 
       {/* Quote Request Modal */}

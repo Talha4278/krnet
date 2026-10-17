@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Target, Menu, X, Flame, ChevronDown, Sliders } from 'lucide-react';
+import { Target, Menu, X, ChevronDown, Sliders } from 'lucide-react';
 import { PRODUCTS } from '../data/products';
 
-const Navbar = ({ onOpenQuote, onNavigateHome, onNavigateCatalog, onNavigateProduct, currentView }) => {
+const Navbar = ({ onOpenQuote, onNavigateHome, onNavigateCatalog, onNavigateProduct, onNavigateConfigurator, currentView }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [configDropdownOpen, setConfigDropdownOpen] = useState(false);
@@ -30,7 +30,7 @@ const Navbar = ({ onOpenQuote, onNavigateHome, onNavigateCatalog, onNavigateProd
   const handleLinkClick = (action) => {
     setMobileMenuOpen(false);
     setConfigDropdownOpen(false);
-    action();
+    if (action) action();
   };
 
   return (
@@ -44,10 +44,14 @@ const Navbar = ({ onOpenQuote, onNavigateHome, onNavigateCatalog, onNavigateProd
         {/* Brand Logo */}
         <button 
           onClick={() => handleLinkClick(onNavigateHome)} 
-          className="flex items-center gap-3 group text-left"
+          className="flex items-center gap-3 group text-left cursor-pointer"
         >
-          <div className="w-10 h-10 rounded-xl bg-red-600 flex items-center justify-center text-white font-black text-xl font-heading shadow-lg shadow-red-950/60 group-hover:scale-105 transition-transform">
-            <Flame className="w-6 h-6 fill-current text-white" />
+          <div className="w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center shadow-lg shadow-black/40 group-hover:scale-105 transition-transform overflow-hidden shrink-0 border border-white/20">
+            <img 
+              src="/krnet%20logo.jpeg" 
+              alt="KR Net Makers Logo" 
+              className="w-full h-full object-contain"
+            />
           </div>
           <div className="flex flex-col">
             <span className="text-xl font-black tracking-tight text-white font-heading leading-none flex items-center gap-1">
@@ -63,44 +67,51 @@ const Navbar = ({ onOpenQuote, onNavigateHome, onNavigateCatalog, onNavigateProd
         <div className="hidden md:flex items-center gap-7 text-xs font-semibold uppercase tracking-wider text-neutral-300">
           <button 
             onClick={() => handleLinkClick(onNavigateHome)}
-            className={`transition-colors ${currentView === 'home' ? 'text-red-500 font-bold' : 'hover:text-red-500'}`}
+            className={`transition-colors cursor-pointer ${currentView === 'home' ? 'text-red-500 font-bold' : 'hover:text-red-500'}`}
           >
             Home
           </button>
 
           <button 
             onClick={() => handleLinkClick(onNavigateCatalog)}
-            className="hover:text-red-500 transition-colors"
+            className="hover:text-red-500 transition-colors cursor-pointer"
           >
             Product Catalog
+          </button>
+
+          <button 
+            onClick={() => handleLinkClick(onNavigateConfigurator)}
+            className="hover:text-red-500 transition-colors cursor-pointer flex items-center gap-1.5"
+          >
+            <Sliders className="w-3.5 h-3.5 text-red-500" />
+            <span>Net Configurator</span>
           </button>
 
           {/* Sport Configurators Dropdown */}
           <div className="relative" ref={dropdownRef}>
             <button
               onClick={() => setConfigDropdownOpen(!configDropdownOpen)}
-              className="flex items-center gap-1.5 py-1 text-neutral-300 hover:text-white transition-colors"
+              className="flex items-center gap-1.5 py-1 text-neutral-300 hover:text-white transition-colors cursor-pointer"
             >
-              <Sliders className="w-3.5 h-3.5 text-red-500" />
-              <span>Configurators</span>
+              <span>Product Specs</span>
               <ChevronDown className={`w-3 h-3 transition-transform ${configDropdownOpen ? 'rotate-180 text-red-500' : ''}`} />
             </button>
 
             {configDropdownOpen && (
               <div className="absolute top-full left-0 mt-2 w-72 rounded-2xl glass-panel p-2 border-white/15 shadow-2xl bg-neutral-950/95 backdrop-blur-2xl animate-in fade-in zoom-in-95 duration-150">
                 <div className="px-3 py-2 text-[10px] font-mono text-neutral-400 uppercase tracking-widest border-b border-white/10">
-                  Select Sport Configurator:
+                  Select Product Specification:
                 </div>
                 <div className="py-1 space-y-1">
                   {PRODUCTS.map(p => (
                     <button
                       key={p.id}
                       onClick={() => handleLinkClick(() => onNavigateProduct(p.id))}
-                      className="w-full text-left p-2.5 rounded-xl hover:bg-red-600/15 hover:border-red-500/30 border border-transparent transition-all flex items-center justify-between group"
+                      className="w-full text-left p-2.5 rounded-xl hover:bg-red-600/15 hover:border-red-500/30 border border-transparent transition-all flex items-center justify-between group cursor-pointer"
                     >
                       <div>
                         <div className="text-xs font-bold text-white group-hover:text-red-400 transition-colors">
-                          {p.category} Configurator
+                          {p.category} Netting
                         </div>
                         <div className="text-[10px] text-neutral-400 font-mono truncate max-w-[190px]">
                           {p.name}
@@ -167,9 +178,17 @@ const Navbar = ({ onOpenQuote, onNavigateHome, onNavigateCatalog, onNavigateProd
           
           <button
             onClick={() => handleLinkClick(onNavigateCatalog)}
-            className="block w-full text-left text-sm font-bold text-white hover:text-red-500"
+            className="block w-full text-left text-sm font-bold text-white hover:text-red-500 cursor-pointer"
           >
             Product Catalog
+          </button>
+
+          <button
+            onClick={() => handleLinkClick(onNavigateConfigurator)}
+            className="block w-full text-left text-sm font-bold text-red-400 hover:text-red-300 cursor-pointer flex items-center gap-2"
+          >
+            <Sliders className="w-4 h-4 text-red-500" />
+            <span>Net Specification Configurator</span>
           </button>
 
           {/* Mobile Configurators List */}
@@ -182,9 +201,12 @@ const Navbar = ({ onOpenQuote, onNavigateHome, onNavigateCatalog, onNavigateProd
                 <button
                   key={p.id}
                   onClick={() => handleLinkClick(() => onNavigateProduct(p.id))}
-                  className="p-2.5 rounded-xl bg-white/5 text-left border border-white/10 hover:border-red-500 text-white text-xs font-semibold"
+                  className="p-2.5 rounded-xl bg-white/5 text-left border border-white/10 hover:border-red-500 text-white text-xs font-semibold flex items-center gap-1.5"
                 >
-                  ⚽ {p.category}
+                  <span>
+                    {p.category === 'Football' ? '⚽' : p.category === 'Cricket' ? '🏏' : p.category === 'Hockey' ? '🏑' : p.category === 'Padel' ? '🎾' : p.category === 'Golf' ? '⛳' : p.category === 'Safety' ? '🦺' : p.category === 'Volleyball' ? '🏐' : '🛡️'}
+                  </span>
+                  <span>{p.category}</span>
                 </button>
               ))}
             </div>

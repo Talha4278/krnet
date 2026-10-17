@@ -6,13 +6,20 @@ const ProductCatalog = ({ onNavigateToProduct, onOpenQuoteWithProduct }) => {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [activeModalProduct, setActiveModalProduct] = useState(null);
 
-  const categories = ['All', 'Football', 'Cricket', 'Hockey', 'Volleyball', 'Barrier Nets'];
+  const categories = ['All', 'Football', 'Cricket', 'Hockey', 'Padel', 'Golf', 'Safety', 'Volleyball', 'Barrier Nets'];
 
   const filteredProducts = selectedCategory === 'All'
     ? PRODUCTS
     : PRODUCTS.filter(p => p.category === selectedCategory);
 
-  const productsWith3D = ['football-pro-5mm', 'cricket-cage-hdpe', 'hockey-impact-pro'];
+  const productsWith3D = [
+    'football-pro-5mm',
+    'cricket-cage-hdpe',
+    'hockey-impact-pro',
+    'padel-court-pro-net',
+    'golf-baffle-impact-cage',
+    'safety-industrial-fall-arrest'
+  ];
 
   return (
     <section id="catalog" className="relative w-full py-24 bg-slate-50 text-neutral-900 border-y border-slate-200">

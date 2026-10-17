@@ -1,13 +1,29 @@
 import React, { useState } from 'react';
 import NetPhysicsCanvas from './NetPhysicsCanvas';
-import { Target, Shield, ArrowRight, Sparkles, Award, Play } from 'lucide-react';
+import { Target, Shield, ArrowRight, Sparkles, Award } from 'lucide-react';
 
-const HeroSection = ({ onOpenQuote, onExploreCatalog }) => {
+const BALL_TO_PRODUCT_MAP = {
+  football: { id: 'football-pro-5mm', name: 'FIFA Stadium Football Net' },
+  cricket: { id: 'cricket-cage-hdpe', name: 'Cricket Batting Tunnel' },
+  hockey: { id: 'hockey-impact-pro', name: 'Field Hockey Goal Net' },
+  padel: { id: 'padel-court-pro-net', name: 'Pro-Tour Padel Netting' },
+  golf: { id: 'golf-baffle-impact-cage', name: 'Golf Impact Baffle Net' },
+  safety: { id: 'safety-industrial-fall-arrest', name: 'Industrial Safety Net' }
+};
+
+const HeroSection = ({ onOpenQuote, onExploreCatalog, onNavigateProduct }) => {
   const [selectedBall, setSelectedBall] = useState('football');
   const [triggerImpactSignal, setTriggerImpactSignal] = useState(0);
 
-  const handleFireImpact = () => {
+  const handleSelectBall = (ball) => {
+    setSelectedBall(ball);
     setTriggerImpactSignal(prev => prev + 1);
+  };
+
+  const handleNavigateToDetails = (ball) => {
+    if (onNavigateProduct && BALL_TO_PRODUCT_MAP[ball]) {
+      onNavigateProduct(BALL_TO_PRODUCT_MAP[ball].id);
+    }
   };
 
   return (
@@ -41,49 +57,86 @@ const HeroSection = ({ onOpenQuote, onExploreCatalog }) => {
         </p>
 
         {/* Interactive Ball Impact Controller Buttons */}
-        <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-3 mb-10 glass-panel p-2 rounded-2xl border-white/10 backdrop-blur-xl">
-          <span className="text-xs text-neutral-400 font-mono px-3 uppercase tracking-wider font-semibold">
+        <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-2.5 mb-4 glass-panel p-2.5 rounded-2xl border-white/10 backdrop-blur-xl max-w-4xl mx-auto shadow-2xl">
+          <span className="text-xs text-neutral-400 font-mono px-2 uppercase tracking-wider font-semibold hidden sm:inline">
             Select 3D Projectile:
           </span>
 
           <button
-            onClick={() => { setSelectedBall('football'); handleFireImpact(); }}
-            className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all ${
+            onClick={() => handleNavigateToDetails('football')}
+            className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer ${
               selectedBall === 'football' 
-                ? 'bg-red-600 text-white shadow-md shadow-red-900/50 scale-105' 
+                ? 'bg-red-600 text-white shadow-md shadow-red-900/50 scale-105 ring-2 ring-red-400/40' 
                 : 'bg-white/5 text-neutral-300 hover:bg-white/10'
             }`}
           >
-            ⚽ Football Goal (5mm)
+            <span>⚽ Football (5mm)</span>
           </button>
 
           <button
-            onClick={() => { setSelectedBall('cricket'); handleFireImpact(); }}
-            className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all ${
+            onClick={() => handleNavigateToDetails('cricket')}
+            className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer ${
               selectedBall === 'cricket' 
-                ? 'bg-red-600 text-white shadow-md shadow-red-900/50 scale-105' 
+                ? 'bg-red-600 text-white shadow-md shadow-red-900/50 scale-105 ring-2 ring-red-400/40' 
                 : 'bg-white/5 text-neutral-300 hover:bg-white/10'
             }`}
           >
-            🏏 Cricket Tunnel (3mm)
+            <span>🏏 Cricket (3mm)</span>
           </button>
 
           <button
-            onClick={() => { setSelectedBall('hockey'); handleFireImpact(); }}
-            className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all ${
+            onClick={() => handleNavigateToDetails('hockey')}
+            className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer ${
               selectedBall === 'hockey' 
-                ? 'bg-red-600 text-white shadow-md shadow-red-900/50 scale-105' 
+                ? 'bg-red-600 text-white shadow-md shadow-red-900/50 scale-105 ring-2 ring-red-400/40' 
                 : 'bg-white/5 text-neutral-300 hover:bg-white/10'
             }`}
           >
-            🏑 Field Hockey Net
+            <span>🏑 Hockey (4.5mm)</span>
           </button>
 
           <button
-            onClick={handleFireImpact}
-            className="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-red-500 text-neutral-950 flex items-center gap-1.5 hover:brightness-110 active:scale-95 transition-all shadow-lg"
+            onClick={() => handleNavigateToDetails('padel')}
+            className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer ${
+              selectedBall === 'padel' 
+                ? 'bg-red-600 text-white shadow-md shadow-red-900/50 scale-105 ring-2 ring-red-400/40' 
+                : 'bg-white/5 text-neutral-300 hover:bg-white/10'
+            }`}
           >
-            <Play className="w-3.5 h-3.5 fill-current" /> Fire Impact 🚀
+            <span>🎾 Padel (3.5mm)</span>
+          </button>
+
+          <button
+            onClick={() => handleNavigateToDetails('golf')}
+            className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer ${
+              selectedBall === 'golf' 
+                ? 'bg-red-600 text-white shadow-md shadow-red-900/50 scale-105 ring-2 ring-red-400/40' 
+                : 'bg-white/5 text-neutral-300 hover:bg-white/10'
+            }`}
+          >
+            <span>⛳ Golf (20mm)</span>
+          </button>
+
+          <button
+            onClick={() => handleNavigateToDetails('safety')}
+            className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer ${
+              selectedBall === 'safety' 
+                ? 'bg-red-600 text-white shadow-md shadow-red-900/50 scale-105 ring-2 ring-red-400/40' 
+                : 'bg-white/5 text-neutral-300 hover:bg-white/10'
+            }`}
+          >
+            <span>🦺 Safety (6mm)</span>
+          </button>
+        </div>
+
+        {/* Quick Action Navigation Strip for Selected Sport */}
+        <div className="pointer-events-auto mb-10 flex items-center justify-center">
+          <button
+            onClick={() => handleNavigateToDetails(selectedBall)}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-red-600/90 hover:bg-red-600 text-white text-xs font-bold uppercase tracking-wider backdrop-blur-md transition-all hover:scale-105 shadow-xl shadow-red-950/50 group cursor-pointer border border-red-500/40"
+          >
+            <span>Inspect {BALL_TO_PRODUCT_MAP[selectedBall]?.name} Blueprint Specs & 3D Frame</span>
+            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
           </button>
         </div>
 

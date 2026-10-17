@@ -40,25 +40,29 @@ const NetPhysicsCanvas = ({ ballType = 'football', onPhysicsUpdate, triggerImpac
     }
   });
 
-  // Handle external trigger for ball impact
-  useEffect(() => {
-    if (triggerImpactSignal) {
-      launchBall();
-    }
-  }, [triggerImpactSignal]);
+  const ballTypeRef = useRef(ballType);
+  const isFirstMount = useRef(true);
 
-  useEffect(() => {
-    physicsRef.current.ball.type = ballType;
-  }, [ballType]);
-
-  const launchBall = (targetCustomX, targetCustomY) => {
+  const launchBall = (targetCustomX, targetCustomY, overrideType) => {
     const p = physicsRef.current;
+    if (!p.width || !p.height) return;
+    const currentType = overrideType || ballTypeRef.current || ballType || 'football';
     const targetX = targetCustomX !== undefined ? targetCustomX : p.width * (0.3 + Math.random() * 0.4);
     const targetY = targetCustomY !== undefined ? targetCustomY : p.height * (0.25 + Math.random() * 0.4);
     
     // Calculate initial trajectory parameters
     const startX = p.width * 0.5 + (Math.random() - 0.5) * 300;
     const startY = p.height + 150;
+    
+    const isGolf = currentType === 'golf';
+    const isPadel = currentType === 'padel';
+    const isSafety = currentType === 'safety';
+    const isCricket = currentType === 'cricket';
+    const isHockey = currentType === 'hockey';
+
+    const radius = isGolf ? 16 : isPadel ? 25 : isCricket ? 24 : isHockey ? 20 : isSafety ? 44 : 42;
+    const vz = isGolf ? -35 : isSafety ? -20 : -25;
+    const baseSpeed = isGolf ? 195 : isSafety ? 85 : isPadel ? 130 : isCricket ? 145 : isHockey ? 130 : 120;
     
     p.ball = {
       active: true,
@@ -67,23 +71,47 @@ const NetPhysicsCanvas = ({ ballType = 'football', onPhysicsUpdate, triggerImpac
       z: 800,
       targetX: targetX,
       targetY: targetY,
-      vx: (targetX - startX) / 32,
-      vy: (targetY - startY) / 32,
-      vz: -25,
-      radius: ballType === 'cricket' ? 24 : ballType === 'hockey' ? 20 : 42,
+      vx: (targetX - startX) / (isGolf ? 23 : 32),
+      vy: (targetY - startY) / (isGolf ? 23 : 32),
+      vz: vz,
+      radius: radius,
       rotation: 0,
-      spinSpeed: 0.15,
+      spinSpeed: isGolf ? 0.28 : 0.15,
       impactApplied: false,
       rebounding: false,
-      type: ballType
+      type: currentType
     };
 
     setHudData(prev => ({
       ...prev,
-      impactSpeed: Math.round(110 + Math.random() * 35),
+      impactSpeed: Math.round(baseSpeed + (Math.random() - 0.5) * 15),
       status: `BALL LAUNCHED -> IMPACT IMPENDING`
     }));
   };
+
+  // When ballType changes, update and launch
+  useEffect(() => {
+    ballTypeRef.current = ballType;
+    if (physicsRef.current.ball) {
+      physicsRef.current.ball.type = ballType;
+    }
+    if (!isFirstMount.current) {
+      launchBall(undefined, undefined, ballType);
+    } else {
+      isFirstMount.current = false;
+      const timer = setTimeout(() => {
+        launchBall(undefined, undefined, ballType);
+      }, 700);
+      return () => clearTimeout(timer);
+    }
+  }, [ballType]);
+
+  // Handle external trigger for ball impact on tap
+  useEffect(() => {
+    if (triggerImpactSignal) {
+      launchBall(undefined, undefined, ballTypeRef.current);
+    }
+  }, [triggerImpactSignal]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -235,11 +263,14 @@ const NetPhysicsCanvas = ({ ballType = 'football', onPhysicsUpdate, triggerImpac
         if (ball.z <= 10 && !ball.impactApplied) {
           ball.impactApplied = true;
           ball.rebounding = true;
-          ball.vz = 14; // Rebound velocity back towards camera
-          ball.vy = 6;  // Gravity downward arc
+          ball.vz = ball.type === 'safety' ? 8 : ball.type === 'golf' ? 22 : 14;
+          ball.vy = ball.type === 'safety' ? 10 : 6;
 
           // Apply directional shockwave impulse to net grid nodes near collision center
-          const impactRadius = 180;
+          const impactRadius = ball.type === 'safety' ? 250 : ball.type === 'golf' ? 120 : 180;
+          const forceFactor = ball.type === 'safety' ? 68 : ball.type === 'golf' ? 38 : 45;
+          const sagDepth = ball.type === 'safety' ? 2.6 : 1.8;
+
           for (let r = 0; r < p.rows; r++) {
             for (let c = 0; c < p.cols; c++) {
               const pt = p.points[r][c];
@@ -249,8 +280,8 @@ const NetPhysicsCanvas = ({ ballType = 'football', onPhysicsUpdate, triggerImpac
               const dist = Math.sqrt(dx * dx + dy * dy);
 
               if (dist < impactRadius) {
-                const force = (1 - dist / impactRadius) * 45;
-                pt.vz = force * 1.8; // Deep net sag displacement in 3D
+                const force = (1 - dist / impactRadius) * forceFactor;
+                pt.vz = force * sagDepth;
                 pt.vx += (dx / (dist || 1)) * force * 0.5;
                 pt.vy += (dy / (dist || 1)) * force * 0.5;
               }
@@ -324,7 +355,7 @@ const NetPhysicsCanvas = ({ ballType = 'football', onPhysicsUpdate, triggerImpac
           ctx.arc(0, 0, ball.radius * 0.95, -Math.PI * 0.4, Math.PI * 0.4);
           ctx.stroke();
 
-        } else {
+        } else if (ball.type === 'hockey') {
           // Hockey Puck / Ball: Vibrant electric orange
           ctx.beginPath();
           ctx.arc(0, 0, ball.radius, 0, Math.PI * 2);
@@ -335,6 +366,87 @@ const NetPhysicsCanvas = ({ ballType = 'football', onPhysicsUpdate, triggerImpac
           ctx.lineWidth = 2;
           ctx.strokeStyle = '#ffffff';
           ctx.stroke();
+
+        } else if (ball.type === 'padel') {
+          // Padel Ball: Optic Neon Fluorescent Lime-Yellow with dual curved seams
+          ctx.beginPath();
+          ctx.arc(0, 0, ball.radius, 0, Math.PI * 2);
+          ctx.fillStyle = '#d9f92e';
+          ctx.shadowColor = '#a3e635';
+          ctx.shadowBlur = 18;
+          ctx.fill();
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = '#ffffff';
+          // Dual tennis seams
+          ctx.beginPath();
+          ctx.arc(-ball.radius * 0.4, 0, ball.radius * 0.7, -Math.PI * 0.45, Math.PI * 0.45);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(ball.radius * 0.4, 0, ball.radius * 0.7, Math.PI * 0.55, Math.PI * 1.45);
+          ctx.stroke();
+
+        } else if (ball.type === 'golf') {
+          // Golf Ball: Brilliant White with Dimple Matrix
+          ctx.beginPath();
+          ctx.arc(0, 0, ball.radius, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.shadowColor = '#38bdf8';
+          ctx.shadowBlur = 14;
+          ctx.fill();
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.stroke();
+          // Dimple pattern
+          ctx.fillStyle = 'rgba(148, 163, 184, 0.6)';
+          const dimples = [
+            [0, 0], [6, 4], [-6, -4], [-5, 5], [5, -5],
+            [0, 8], [0, -8], [8, 0], [-8, 0]
+          ];
+          for (const [dx, dy] of dimples) {
+            ctx.beginPath();
+            ctx.arc(dx * (ball.radius / 16), dy * (ball.radius / 16), 1.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+        } else if (ball.type === 'safety') {
+          // Industrial Safety Drop Mass: Hazard Yellow & Heavy Steel with safety stripes
+          ctx.beginPath();
+          ctx.arc(0, 0, ball.radius, 0, Math.PI * 2);
+          ctx.fillStyle = '#eab308';
+          ctx.shadowColor = '#eab308';
+          ctx.shadowBlur = 20;
+          ctx.fill();
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = '#18181b';
+          ctx.stroke();
+          // Hazard Stripes
+          ctx.save();
+          ctx.clip();
+          ctx.fillStyle = '#18181b';
+          for (let i = -3; i <= 3; i++) {
+            ctx.fillRect(i * 16 - 4, -ball.radius, 8, ball.radius * 2);
+          }
+          ctx.restore();
+          // Center heavy steel eyelet
+          ctx.beginPath();
+          ctx.arc(0, 0, ball.radius * 0.35, 0, Math.PI * 2);
+          ctx.fillStyle = '#3f3f46';
+          ctx.fill();
+          ctx.strokeStyle = '#f4f4f5';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          // Inner hole
+          ctx.beginPath();
+          ctx.arc(0, 0, ball.radius * 0.15, 0, Math.PI * 2);
+          ctx.fillStyle = '#09090b';
+          ctx.fill();
+
+        } else {
+          // Default fallback
+          ctx.beginPath();
+          ctx.arc(0, 0, ball.radius, 0, Math.PI * 2);
+          ctx.fillStyle = '#f8fafc';
+          ctx.fill();
         }
 
         ctx.restore();
@@ -432,10 +544,21 @@ const NetPhysicsCanvas = ({ ballType = 'football', onPhysicsUpdate, triggerImpac
       launchBall(clickX, clickY);
     };
 
+    const handleTouchStart = (e) => {
+      if (e.touches && e.touches[0]) {
+        const rect = canvas.getBoundingClientRect();
+        const touch = e.touches[0];
+        const clickX = touch.clientX - rect.left;
+        const clickY = touch.clientY - rect.top;
+        launchBall(clickX, clickY);
+      }
+    };
+
     window.addEventListener('resize', resize);
     canvas.addEventListener('mousemove', handleMouseMove);
     canvas.addEventListener('mouseleave', handleMouseLeave);
     canvas.addEventListener('click', handleClick);
+    canvas.addEventListener('touchstart', handleTouchStart, { passive: true });
 
     resize();
     render();
@@ -446,6 +569,7 @@ const NetPhysicsCanvas = ({ ballType = 'football', onPhysicsUpdate, triggerImpac
         canvas.removeEventListener('mousemove', handleMouseMove);
         canvas.removeEventListener('mouseleave', handleMouseLeave);
         canvas.removeEventListener('click', handleClick);
+        canvas.removeEventListener('touchstart', handleTouchStart);
       }
       if (animFrameId.current) {
         cancelAnimationFrame(animFrameId.current);
@@ -490,7 +614,7 @@ const NetPhysicsCanvas = ({ ballType = 'football', onPhysicsUpdate, triggerImpac
           <span className="text-red-400 font-semibold">STATUS:</span> {hudData.status}
         </div>
         <div className="text-[9px] text-neutral-500 text-center italic">
-          💡 Click canvas anywhere to fire 3D sports ball!
+          💡 Click canvas anywhere to test 3D sports ball collision!
         </div>
       </div>
     </div>

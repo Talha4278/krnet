@@ -331,6 +331,199 @@ export const PRODUCTS = [
       palletCapacity: '2,500 Square Meters per container pallet',
       fobPort: 'Sialkot Dry Port / Karachi Sea Port'
     }
+  },
+  {
+    id: 'padel-court-pro-net',
+    name: 'Pro-Tour Padel Court & Enclosure Netting',
+    category: 'Padel',
+    configuratorType: 'padel',
+    tagline: 'FIP Compliant 10m Padel Court Netting & Panoramic Glass Buffer Mesh',
+    meshType: 'High-Density Knotless Square',
+    twineThickness: '3.5mm - 4.5mm',
+    material: 'UV-Treated Braided Polypropylene & High Tenacity Nylon',
+    tensileStrength: '210 kgf per strand',
+    lifespan: '7+ Years Outdoor',
+    image: 'https://images.unsplash.com/photo-1554068865-24cecd4e34b8?auto=format&fit=crop&w=800&q=80',
+    gallery: [
+      'https://images.unsplash.com/photo-1554068865-24cecd4e34b8?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?auto=format&fit=crop&w=800&q=80'
+    ],
+    description: 'Engineered specifically for modern panoramic padel tennis courts according to International Padel Federation (FIP) standards. Features heavy-duty 45mm knotless mesh with quad-stitched vinyl headbands, high-tension steel cable, and custom roof/upper wall ball-containment nets.',
+    features: [
+      'FIP regulation 10.0m x 0.92m court net with heavy-duty white PVC coated headband',
+      'Anti-sag 6mm PVC coated steel wire cable with brass eyelets and tensioning turnbuckles',
+      'Knotless 45mm square mesh prevents ball entrapment and deflection distortions',
+      'Optional 4m high upper cage containment netting for indoor/outdoor club courts',
+      'UV-stabilized for extreme sun exposure in Mediterranean and Middle Eastern climates'
+    ],
+    featured: true,
+    specs: {
+      meshSize: '45mm x 45mm Knotless Square',
+      knotType: 'High-Precision Interlocked Weave',
+      colors: ['Matte Black Net with White Band', 'All White', 'Ocean Blue'],
+      dimensions: '10.0m x 0.92m (FIP Standard) / Custom Upper Enclosures',
+      weight: '4.5 kg complete with cable',
+      uvRating: '550+ kLy UV Stabilized Masterbatch',
+      temperatureRange: '-30°C to +75°C',
+      knotBreakingStrength: '210 kgf (2.05 kN per strand)',
+      cordConstruction: '36-Ply Intertwined Braided Polypropylene',
+      borderRope: 'Heavy 3-inch Vinyl Headband & Reinforced Overlocked Edges'
+    },
+    configuratorOptions: {
+      defaultDimensions: 'fip-court',
+      dimensionPresets: [
+        { label: 'FIP Regulation Court Net (10.0m x 0.92m)', length: 10.0, height: 0.92, id: 'fip-court' },
+        { label: 'Upper Glass Buffer Cage (20m x 2m = 40 m²)', length: 20.0, height: 2.0, id: 'buffer-cage' },
+        { label: 'Full Court Roof Canopy Net (20m x 10m = 200 m²)', length: 20.0, height: 10.0, id: 'roof-canopy' },
+        { label: 'Custom Padel Dimensions', length: 10.0, height: 1.0, id: 'custom' }
+      ],
+      twineOptions: [
+        { gauge: 3.0, label: '3.0mm Club Training Grade', multiplier: 0.85, breakKgf: 165 },
+        { gauge: 3.5, label: '3.5mm FIP Pro Tour Match (Default)', multiplier: 1.0, breakKgf: 210 },
+        { gauge: 4.5, label: '4.5mm Heavy Duty Club Enclosure', multiplier: 1.3, breakKgf: 260 }
+      ],
+      meshStyles: [
+        { id: '45mm', label: '45mm FIP Tournament Square', defaultAperture: 45 }
+      ],
+      colors: ['Matte Black Net with White Band', 'All White', 'Ocean Blue'],
+      materials: ['pp', 'nylon']
+    },
+    b2bInfo: {
+      moq: '25 Units / Custom Court Packs',
+      leadTime: '6-10 Business Days',
+      cartonPackaging: 'Heavy duty individual cartons with tensioning cables',
+      palletCapacity: '40 Cartons per standard export pallet',
+      fobPort: 'Sialkot Dry Port / Karachi Sea Port'
+    }
+  },
+  {
+    id: 'safety-industrial-fall-arrest',
+    name: 'Industrial Fall-Arrest & Safety Netting',
+    category: 'Safety',
+    configuratorType: 'safety',
+    tagline: 'EN 1263-1 Standard Heavy-Duty Construction & Warehouse Fall Catch System',
+    meshType: 'High-Energy Absorption Knotted Grid',
+    twineThickness: '5.0mm - 6.0mm High Tensile',
+    material: 'High-Tenacity Virgin Polyamide (Nylon 6.6) & High-Elasticity HDPE',
+    tensileStrength: '350+ kgf per strand (High Energy Absorption)',
+    lifespan: '8-10 Years Heavy Duty',
+    image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80',
+    gallery: [
+      'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=800&q=80'
+    ],
+    description: 'Certified industrial safety netting engineered in Sialkot according to EN 1263-1 (System S) standards. Designed for personnel fall arrest on high-rise construction sites, bridge building, scaffolding, and warehouse rack fall protection.',
+    features: [
+      'Certified under EN 1263-1 / OSHA standards for personnel fall-arrest up to 6m drop height',
+      '12mm heavy braided poly perimeter border rope with minimum 30 kN breaking load',
+      'Energy-dissipating knot construction decelerates falling masses smoothly without sudden shock rebound',
+      'Optional micro-debris overlay mesh (20mm) prevents hand tools and rubble from falling through',
+      'Includes tracking test cords for mandatory annual elongation and tensile safety audits'
+    ],
+    featured: true,
+    specs: {
+      meshSize: '60mm / 100mm Certified Apertures',
+      knotType: 'High Tensile Double Knotted Machine Weave',
+      colors: ['Safety Blue with Red Border', 'High-Vis Orange', 'Industrial Black'],
+      dimensions: '5m x 10m / 7m x 15m / Custom Rig Spans',
+      weight: '380g - 650g / m²',
+      uvRating: '600+ kLy UV & Weather Resisting Treatment',
+      temperatureRange: '-35°C to +80°C',
+      knotBreakingStrength: '350+ kgf (3.43 kN per strand)',
+      cordConstruction: 'Nylon 6.6 High-Tenacity Multi-Filament Core',
+      borderRope: '12.0mm Heavy Braided Polypropylene with Tested 30 kN Break Load'
+    },
+    configuratorOptions: {
+      defaultDimensions: 'system-s-10',
+      dimensionPresets: [
+        { label: 'Standard Bay Module (10m x 5m = 50 m²)', length: 10.0, height: 5.0, id: 'system-s-10' },
+        { label: 'Long Scaffolding Span (15m x 5m = 75 m²)', length: 15.0, height: 5.0, id: 'system-s-15' },
+        { label: 'Bridge / Heavy Span (20m x 8m = 160 m²)', length: 20.0, height: 8.0, id: 'system-s-20' },
+        { label: 'Custom Industrial Rig Dimensions', length: 12.0, height: 6.0, id: 'custom' }
+      ],
+      twineOptions: [
+        { gauge: 4.5, label: '4.5mm Debris & Material Catch', multiplier: 0.85, breakKgf: 260 },
+        { gauge: 5.0, label: '5.0mm EN 1263-1 Standard Personnel Fall (Default)', multiplier: 1.0, breakKgf: 350 },
+        { gauge: 6.0, label: '6.0mm Heavy Armored Offshore Safety Net', multiplier: 1.35, breakKgf: 440 }
+      ],
+      meshStyles: [
+        { id: '60mm', label: '60mm Heavy Personnel Fall Arrest', defaultAperture: 60 },
+        { id: '100mm', label: '100mm EN 1263-1 System S', defaultAperture: 100 }
+      ],
+      colors: ['Safety Blue with Red Border', 'High-Vis Orange', 'Industrial Black'],
+      materials: ['nylon', 'hdpe']
+    },
+    b2bInfo: {
+      moq: '150 Square Meters / Custom Rig Packs',
+      leadTime: '8-12 Business Days',
+      cartonPackaging: 'Baled in heavy waterproof export wrapping with safety test tags',
+      palletCapacity: '1,000 Square Meters per container pallet',
+      fobPort: 'Sialkot Dry Port / Karachi Sea Port'
+    }
+  },
+  {
+    id: 'golf-baffle-impact-cage',
+    name: 'Master Golf Impact Baffle & Simulator Netting',
+    category: 'Golf',
+    configuratorType: 'golf',
+    tagline: 'High-Velocity 20mm Micro-Aperture Golf Driving Range & Simulator Cage',
+    meshType: 'High-Density Archery Grade Micro-Mesh',
+    twineThickness: '2.5mm - 3.2mm',
+    material: 'High-Impact UV Stabilized Polyethylene & Braided Nylon',
+    tensileStrength: '175 kgf per strand',
+    lifespan: '8+ Years Outdoor / Lifetime Indoor',
+    image: 'https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=800&q=80',
+    gallery: [
+      'https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?auto=format&fit=crop&w=800&q=80'
+    ],
+    description: 'Ultra-dense 20mm micro-aperture netting specifically woven to safely absorb full-power golf driver impacts exceeding 220 km/h (140+ mph ball speed). Ideal for commercial driving ranges, residential golf simulator bays, and golf academy practice cages.',
+    features: [
+      'Ultra-compact 20mm square mesh guarantees zero golf ball pass-through or seam tearing',
+      'Dead-stop kinetic absorption minimizes aggressive ball bounce-back toward the golfer',
+      'Dual-layer baffle impact curtain options for high-volume commercial driving simulators',
+      'Smooth knotless finish prevents ball scuffing, dimple damage, or premature wear',
+      'Heavy 8mm perimeter leadline bottom rope option prevents ball escape under net bottom'
+    ],
+    featured: true,
+    specs: {
+      meshSize: '20mm x 20mm Micro-Aperture Grid',
+      knotType: 'Knotless High-Density Raschel Weave',
+      colors: ['Midnight Black', 'Forest Green', 'Indoor Studio White'],
+      dimensions: '3m x 3m x 3m Simulator Bay / Custom Range Spans (Up to 100m)',
+      weight: '210g - 360g / m²',
+      uvRating: '600+ kLy UV Stabilized',
+      temperatureRange: '-25°C to +75°C',
+      knotBreakingStrength: '175 kgf (High Velocity Puncture Resistance)',
+      cordConstruction: '30-Ply Intertwined Braided Polyethylene',
+      borderRope: '8.0mm Heavy Overlocked Polypropylene Border with Eyelets'
+    },
+    configuratorOptions: {
+      defaultDimensions: 'sim-bay-3',
+      dimensionPresets: [
+        { label: 'Simulator Bay Enclosure (3m x 3m x 3m)', length: 3.0, height: 3.0, id: 'sim-bay-3' },
+        { label: 'Pro Studio Impact Screen (4m x 3m)', length: 4.0, height: 3.0, id: 'studio-4' },
+        { label: 'Driving Range Barrier Run (30m x 8m = 240 m²)', length: 30.0, height: 8.0, id: 'range-run' },
+        { label: 'Custom Golf Cage Dimensions', length: 5.0, height: 3.0, id: 'custom' }
+      ],
+      twineOptions: [
+        { gauge: 2.2, label: '2.2mm Range Barrier Netting', multiplier: 0.85, breakKgf: 140 },
+        { gauge: 2.8, label: '2.8mm High-Impact Baffle Standard (Default)', multiplier: 1.0, breakKgf: 175 },
+        { gauge: 3.5, label: '3.5mm Commercial Simulator Heavy Duty', multiplier: 1.35, breakKgf: 230 }
+      ],
+      meshStyles: [
+        { id: '20mm', label: '20mm Anti-Pass Through Golf Micro-Square', defaultAperture: 20 }
+      ],
+      colors: ['Midnight Black', 'Forest Green', 'Indoor Studio White'],
+      materials: ['hdpe', 'nylon']
+    },
+    b2bInfo: {
+      moq: '100 Square Meters / Custom Simulator Bay Kits',
+      leadTime: '6-10 Business Days',
+      cartonPackaging: 'Heavy duty UV protective export bales with reinforced corner edging',
+      palletCapacity: '1,500 Square Meters per container pallet',
+      fobPort: 'Sialkot Dry Port / Karachi Sea Port'
+    }
   }
 ];
 
@@ -348,3 +541,25 @@ export const COMPLIANCE_BADGES = [
   { title: 'ICC Specification Approved', desc: 'Cricket practice cage netting elasticity and high impact resistance rated', icon: 'CheckCircle2' },
   { title: 'Sialkot Craftsmanship', desc: 'Over 40 years of precision net spinning & hand-finishing heritage', icon: 'Flame' }
 ];
+
+export const materials = [
+  {
+    name: 'UV-Treated Virgin HDPE (High-Density Polyethylene)',
+    short: 'HDPE 500 kLy',
+    description: 'Rot-proof virgin polymer infused with 500+ kLy UV stabilizers. 10-year outdoor stadium endurance.',
+    color: '#C8102E',
+  },
+  {
+    name: 'High-Tenacity Braided Nylon (Polyamide 6.6)',
+    short: 'Nylon PA 6.6',
+    description: 'Superior kinetic shock absorption and elastic memory. Ideal for high-velocity ball strikes.',
+    color: '#3B82F6',
+  },
+  {
+    name: 'Braided Knotless Polypropylene (PP)',
+    short: 'Braided PP',
+    description: 'Ultra-lightweight knotless weave with zero moisture retention and high drag resistance.',
+    color: '#10B981',
+  },
+];
+

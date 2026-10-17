@@ -58,6 +58,14 @@ h1, h2, h3, h4, h5, h6, .font-heading {
   background-size: 24px 24px;
 }
 
+.mesh-overlay {
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+
 /* Glassmorphism */
 .glass-panel {
   background: rgba(18, 18, 22, 0.75);

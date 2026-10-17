@@ -1,8 +1,8 @@
 import React from 'react';
-import { Flame, MapPin, Mail, Phone } from 'lucide-react';
+import { MapPin, Mail, Phone } from 'lucide-react';
 import { PRODUCTS } from '../data/products';
 
-const Footer = ({ onOpenQuote, onNavigateProduct, onNavigateHome }) => {
+const Footer = ({ onOpenQuote, onNavigateProduct, onNavigateHome, onNavigateConfigurator }) => {
   return (
     <footer className="bg-neutral-950 text-neutral-400 pt-16 pb-12 border-t border-white/10 relative overflow-hidden">
       <div className="container mx-auto px-6 relative z-10">
@@ -12,8 +12,12 @@ const Footer = ({ onOpenQuote, onNavigateProduct, onNavigateHome }) => {
           {/* Brand Col (2 cols) */}
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-red-600 flex items-center justify-center text-white font-black text-xl font-heading shadow-lg shadow-red-950/60">
-                <Flame className="w-6 h-6 fill-current text-white" />
+              <div className="w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center shadow-lg shadow-black/40 overflow-hidden shrink-0 border border-white/20">
+                <img 
+                  src="/krnet%20logo.jpeg" 
+                  alt="KR Net Makers Logo" 
+                  className="w-full h-full object-contain"
+                />
               </div>
               <span className="text-2xl font-black tracking-tight text-white font-heading">
                 KR NET <span className="text-red-500">MAKERS</span>
@@ -67,8 +71,16 @@ const Footer = ({ onOpenQuote, onNavigateProduct, onNavigateHome }) => {
             <ul className="text-xs space-y-2">
               <li>
                 <button 
+                  onClick={() => onNavigateConfigurator && onNavigateConfigurator()}
+                  className="hover:text-red-400 transition-colors text-left font-bold text-red-400 flex items-center gap-1 cursor-pointer"
+                >
+                  ⚡ Net Spec Configurator (CAD)
+                </button>
+              </li>
+              <li>
+                <button 
                   onClick={() => onNavigateProduct && onNavigateProduct('football-pro-5mm')}
-                  className="hover:text-red-400 transition-colors text-left"
+                  className="hover:text-red-400 transition-colors text-left cursor-pointer"
                 >
                   ⚽ Football Goal Configurator
                 </button>
@@ -76,7 +88,7 @@ const Footer = ({ onOpenQuote, onNavigateProduct, onNavigateHome }) => {
               <li>
                 <button 
                   onClick={() => onNavigateProduct && onNavigateProduct('cricket-cage-hdpe')}
-                  className="hover:text-red-400 transition-colors text-left"
+                  className="hover:text-red-400 transition-colors text-left cursor-pointer"
                 >
                   🏏 Cricket Cage Configurator
                 </button>
@@ -84,7 +96,7 @@ const Footer = ({ onOpenQuote, onNavigateProduct, onNavigateHome }) => {
               <li>
                 <button 
                   onClick={() => onNavigateProduct && onNavigateProduct('hockey-impact-pro')}
-                  className="hover:text-red-400 transition-colors text-left"
+                  className="hover:text-red-400 transition-colors text-left cursor-pointer"
                 >
                   🏑 Field Hockey Configurator
                 </button>
@@ -92,7 +104,7 @@ const Footer = ({ onOpenQuote, onNavigateProduct, onNavigateHome }) => {
               <li>
                 <button 
                   onClick={() => onNavigateProduct && onNavigateProduct('volleyball-champ-net')}
-                  className="hover:text-red-400 transition-colors text-left"
+                  className="hover:text-red-400 transition-colors text-left cursor-pointer"
                 >
                   🏐 Volleyball Net Configurator
                 </button>
@@ -100,13 +112,13 @@ const Footer = ({ onOpenQuote, onNavigateProduct, onNavigateHome }) => {
               <li>
                 <button 
                   onClick={() => onNavigateProduct && onNavigateProduct('barrier-stadium-containment')}
-                  className="hover:text-red-400 transition-colors text-left"
+                  className="hover:text-red-400 transition-colors text-left cursor-pointer"
                 >
                   🛡️ Barrier Net Configurator
                 </button>
               </li>
               <li className="pt-2">
-                <button onClick={() => onOpenQuote()} className="text-red-400 font-bold hover:text-red-300 text-left font-mono">
+                <button onClick={() => onOpenQuote()} className="text-red-400 font-bold hover:text-red-300 text-left font-mono cursor-pointer">
                   + Request B2B Quotation
                 </button>
               </li>
