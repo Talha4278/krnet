@@ -10,9 +10,9 @@ const QuoteModal = ({ isOpen, onClose, prefilledData }) => {
     phone: '',
     company: '',
     country: 'United States',
-    sportApplication: 'Football Match Nets',
+    sportApplication: 'Football',
     cordThickness: '4.0mm',
-    material: 'UV-Treated HDPE',
+    material: 'Parachute / Polyester / Nylon',
     quantitySqm: '250',
     notes: ''
   });
@@ -28,7 +28,7 @@ const QuoteModal = ({ isOpen, onClose, prefilledData }) => {
         sportApplication: prefilledData.sport || prefilledData.name || prev.sportApplication,
         cordThickness: prefilledData.thickness || prefilledData.twineThickness || prev.cordThickness,
         material: prefilledData.material || prev.material,
-        notes: prefilledData.dimensions ? `Custom Spec: ${prefilledData.dimensions} | Tensile: ${prefilledData.tensileKgf || 'N/A'}` : prev.notes
+        notes: prefilledData.dimensions ? `Custom Spec: ${prefilledData.dimensions} | Tensile: ${prefilledData.tensileKgf || 'N/A'}${prefilledData.options ? ` | Options: ${prefilledData.options}` : ''}` : prev.notes
       }));
     }
   }, [prefilledData]);
@@ -40,10 +40,7 @@ const QuoteModal = ({ isOpen, onClose, prefilledData }) => {
     setIsSubmitting(true);
 
     try {
-      const result = await submitQuoteToGoogleSheet({
-        ...formData,
-        estimatedPrice: prefilledData?.estimatedPrice || 'N/A'
-      });
+      const result = await submitQuoteToGoogleSheet(formData);
       setSubmissionResult(result);
       setSubmitted(true);
 
@@ -92,7 +89,7 @@ const QuoteModal = ({ isOpen, onClose, prefilledData }) => {
                 <h3 className="text-xl font-extrabold uppercase font-heading text-white">
                   Request B2B Net Quotation
                 </h3>
-                <p className="text-xs text-neutral-400">Direct Sialkot Factory Pricing & Shipping Quote</p>
+                <p className="text-xs text-neutral-400">Direct from our Sialkot factory, by ship or by air</p>
               </div>
             </div>
 
@@ -204,7 +201,7 @@ const QuoteModal = ({ isOpen, onClose, prefilledData }) => {
                 <label className="block text-neutral-300 font-semibold mb-1">Project Details / Requirements</label>
                 <textarea
                   rows="3"
-                  placeholder="Specify custom goal dimensions, color requirements, or CIF shipping terms..."
+                  placeholder="Specify custom goal dimensions, color requirements, or shipping by ship or by air..."
                   value={formData.notes}
                   onChange={(e) => setFormData({...formData, notes: e.target.value})}
                   className="w-full bg-neutral-950 border border-white/15 rounded-xl p-3 text-white focus:outline-none focus:border-red-500"

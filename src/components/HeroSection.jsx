@@ -3,12 +3,12 @@ import NetPhysicsCanvas from './NetPhysicsCanvas';
 import { Target, Shield, ArrowRight, Sparkles, Award } from 'lucide-react';
 
 const BALL_TO_PRODUCT_MAP = {
-  football: { id: 'football-pro-5mm', name: 'FIFA Stadium Football Net' },
-  cricket: { id: 'cricket-cage-hdpe', name: 'Cricket Batting Tunnel' },
-  hockey: { id: 'hockey-impact-pro', name: 'Field Hockey Goal Net' },
-  padel: { id: 'padel-court-pro-net', name: 'Pro-Tour Padel Netting' },
-  golf: { id: 'golf-baffle-impact-cage', name: 'Golf Impact Baffle Net' },
-  safety: { id: 'safety-industrial-fall-arrest', name: 'Industrial Safety Net' }
+  football: { id: 'football-pro-5mm', name: 'Football Net' },
+  cricket: { id: 'cricket-cage', name: 'Cricket Net' },
+  hockey: { id: 'hockey-impact-pro', name: 'Hockey Net' },
+  padel: { id: 'padel-court-pro-net', name: 'Padel Net' },
+  golf: { id: 'golf-baffle-impact-cage', name: 'Golf Net' },
+  safety: { id: 'safety-industrial-fall-arrest', name: 'Safety Net' }
 };
 
 const HeroSection = ({ onOpenQuote, onExploreCatalog, onNavigateProduct }) => {
@@ -53,7 +53,7 @@ const HeroSection = ({ onOpenQuote, onExploreCatalog, onNavigateProduct }) => {
 
         {/* Subtitle */}
         <p className="text-base md:text-xl text-neutral-300 max-w-2xl font-light mb-10 leading-relaxed">
-          High-performance sports netting manufactured with UV-stabilized HDPE & Nylon. Built to withstand maximum projectile velocity for stadiums, academies & global arenas.
+          High-performance sports netting made from strong parachute and polyester yarn, with nylon for football. Built to withstand maximum projectile velocity for stadiums, academies & global arenas.
         </p>
 
         {/* Interactive Ball Impact Controller Buttons */}

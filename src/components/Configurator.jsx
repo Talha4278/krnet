@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { materials } from '../data/products';
-import { ChevronRight, Layers, Circle, Target, Sparkles, Shield, Cpu } from 'lucide-react';
+import { PRODUCTS, MATERIALS } from '../data/products';
+import { ChevronRight, Layers, Circle, Target, Sparkles, Shield } from 'lucide-react';
 
 const sports = [
   { label: 'Football', value: 'Football', icon: '⚽', defaultMesh: 100, defaultTwine: 4 },
@@ -8,7 +8,7 @@ const sports = [
   { label: 'Hockey', value: 'Hockey', icon: '🏑', defaultMesh: 40, defaultTwine: 3.5 },
   { label: 'Padel', value: 'Padel', icon: '🎾', defaultMesh: 45, defaultTwine: 3.5 },
   { label: 'Golf', value: 'Golf', icon: '⛳', defaultMesh: 20, defaultTwine: 2.8 },
-  { label: 'Safety (Industrial)', value: 'Safety', icon: '🦺', defaultMesh: 60, defaultTwine: 5.0 },
+  { label: 'Safety', value: 'Safety', icon: '🦺', defaultMesh: 60, defaultTwine: 5.0 },
   { label: 'Volleyball', value: 'Volleyball', icon: '🏐', defaultMesh: 100, defaultTwine: 3 },
   { label: 'Barrier', value: 'Barrier', icon: '🛡️', defaultMesh: 120, defaultTwine: 3.5 },
 ];
@@ -16,16 +16,19 @@ const sports = [
 export default function Configurator({ onOpenQuoteWithSpec }) {
   const [twine, setTwine] = useState(4);
   const [sport, setSport] = useState('Football');
-  const [materialIdx, setMaterialIdx] = useState(0);
+  const [selectedMaterial, setSelectedMaterial] = useState('parachute');
   const [meshSize, setMeshSize] = useState(100);
 
   const twineVisualWidth = Math.max(1, 1 + (twine - 2) * 1.3);
 
-  const activeMaterial = materials[materialIdx] || materials[0];
+  const materialKeys = PRODUCTS.find(p => p.category === sport)?.configuratorOptions.materials || ['parachute', 'polyester'];
+  // Nylon is only offered for football, so fall back when the sport changes
+  const materialKey = materialKeys.includes(selectedMaterial) ? selectedMaterial : materialKeys[0];
+  const activeMaterial = MATERIALS[materialKey];
 
-  // Estimated breaking strength calculation based on twine gauge and polymer
+  // Estimated breaking strength calculation based on twine gauge and material
   const estimatedBreakingKgf = Math.round(
-    (twine * twine * 11) * (activeMaterial.short?.includes('Nylon') ? 1.25 : 1.0)
+    (twine * twine * 11) * (materialKey === 'nylon' ? 1.25 : 1.0)
   );
 
   const handleSportSelect = (s) => {
@@ -37,7 +40,7 @@ export default function Configurator({ onOpenQuoteWithSpec }) {
   const handleQuoteClick = () => {
     if (onOpenQuoteWithSpec) {
       onOpenQuoteWithSpec({
-        sport: `${sport} Custom Netting`,
+        sport,
         thickness: `${twine}mm`,
         material: activeMaterial.name,
         dimensions: `Mesh Aperture: ${meshSize}mm`,
@@ -118,12 +121,15 @@ export default function Configurator({ onOpenQuoteWithSpec }) {
                 Material Selection
               </label>
               <div className="space-y-2.5">
-                {materials.map((mat, i) => (
+                {materialKeys.map((key) => {
+                  const mat = MATERIALS[key];
+                  const isSelected = materialKey === key;
+                  return (
                   <button
-                    key={mat.name}
-                    onClick={() => setMaterialIdx(i)}
+                    key={key}
+                    onClick={() => setSelectedMaterial(key)}
                     className={`flex w-full items-start gap-3.5 rounded-2xl border p-4 text-left transition-all cursor-pointer ${
-                      materialIdx === i
+                      isSelected
                         ? 'border-red-500/80 bg-red-950/20 ring-1 ring-red-500/40 shadow-lg shadow-red-950/30'
                         : 'border-white/10 bg-neutral-800/40 hover:border-white/20 hover:bg-neutral-800/70'
                     }`}
@@ -131,31 +137,20 @@ export default function Configurator({ onOpenQuoteWithSpec }) {
                     <div
                       className="mt-1 h-4 w-4 shrink-0 rounded-full border-2 transition-all"
                       style={{
-                        borderColor: materialIdx === i ? mat.color : '#52525b',
-                        backgroundColor: materialIdx === i ? mat.color : 'transparent',
-                        boxShadow: materialIdx === i ? `0 0 10px ${mat.color}80` : 'none',
+                        borderColor: isSelected ? mat.color : '#52525b',
+                        backgroundColor: isSelected ? mat.color : 'transparent',
+                        boxShadow: isSelected ? `0 0 10px ${mat.color}80` : 'none',
                       }}
                     />
                     <div className="flex-1">
-                      <div className="flex items-center justify-between">
-                        <span className="font-bold text-sm text-white">{mat.name}</span>
-                        <span
-                          className="text-[10px] font-mono px-2 py-0.5 rounded-full border font-semibold"
-                          style={{
-                            borderColor: `${mat.color}50`,
-                            backgroundColor: `${mat.color}15`,
-                            color: mat.color,
-                          }}
-                        >
-                          {mat.short}
-                        </span>
-                      </div>
+                      <span className="font-bold text-sm text-white">{mat.name}</span>
                       <div className="mt-1 text-xs text-neutral-400 font-light leading-relaxed">
                         {mat.description}
                       </div>
                     </div>
                   </button>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
@@ -255,7 +250,7 @@ export default function Configurator({ onOpenQuoteWithSpec }) {
                       boxShadow: `0 0 14px ${activeMaterial.color}30`
                     }}
                   >
-                    {activeMaterial.short}
+                    {activeMaterial.name}
                   </span>
                 </div>
 
@@ -329,11 +324,6 @@ export default function Configurator({ onOpenQuoteWithSpec }) {
                       <Shield className="w-3.5 h-3.5 text-red-500" />
                       Tensile Rating: <strong className="text-white">{estimatedBreakingKgf} kgf</strong>
                     </span>
-                    <span>•</span>
-                    <span className="flex items-center gap-1.5">
-                      <Cpu className="w-3.5 h-3.5 text-blue-400" />
-                      UV Resistance: <strong className="text-white">500+ kLy</strong>
-                    </span>
                   </div>
                 </div>
 
@@ -362,7 +352,7 @@ export default function Configurator({ onOpenQuoteWithSpec }) {
                       Material
                     </div>
                     <div className="mt-1 font-bold text-white text-sm truncate">
-                      {activeMaterial.short}
+                      {activeMaterial.name}
                     </div>
                   </div>
                 </div>

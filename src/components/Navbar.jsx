@@ -111,10 +111,7 @@ const Navbar = ({ onOpenQuote, onNavigateHome, onNavigateCatalog, onNavigateProd
                     >
                       <div>
                         <div className="text-xs font-bold text-white group-hover:text-red-400 transition-colors">
-                          {p.category} Netting
-                        </div>
-                        <div className="text-[10px] text-neutral-400 font-mono truncate max-w-[190px]">
-                          {p.name}
+                          {p.category}
                         </div>
                       </div>
                       <span className="text-[10px] font-mono text-red-400 opacity-0 group-hover:opacity-100 transition-opacity">

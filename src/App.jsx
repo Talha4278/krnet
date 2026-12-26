@@ -10,6 +10,9 @@ import Configurator from './components/Configurator';
 import Footer from './components/Footer';
 import { PRODUCTS } from './data/products';
 
+// Keeps old shared links working
+const RENAMED_PRODUCT_IDS = { 'cricket-cage-hdpe': 'cricket-cage' };
+
 function App() {
   const [currentView, setCurrentView] = useState('home'); // 'home' | 'product'
   const [activeProductId, setActiveProductId] = useState('football-pro-5mm');
@@ -21,7 +24,8 @@ function App() {
     const handleHashChange = () => {
       const hash = window.location.hash;
       if (hash.startsWith('#product/')) {
-        const prodId = hash.replace('#product/', '');
+        const hashId = hash.replace('#product/', '');
+        const prodId = RENAMED_PRODUCT_IDS[hashId] || hashId;
         const exists = PRODUCTS.some(p => p.id === prodId);
         if (exists) {
           setActiveProductId(prodId);

@@ -10,9 +10,9 @@ This guide enables storing all B2B Custom Quote Requests directly into a Google 
 2. Name it: **`KR Net Makers - B2B Quote Inquiries`**.
 3. In the first row (**Row 1**), add the following column headers:
 
-| A | B | C | D | E | F | G | H | I | J | K | L | M |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **Timestamp** | **Quote Reference** | **Full Name** | **Email** | **Phone / WhatsApp** | **Company** | **Country** | **Sport Application** | **Twine Thickness** | **Material** | **Area (m²)** | **Project Notes / Custom Specs** | **Estimated Price** |
+| A | B | C | D | E | F | G | H | I | J | K | L |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Timestamp** | **Quote Reference** | **Full Name** | **Email** | **Phone / WhatsApp** | **Company** | **Country** | **Sport Application** | **Twine Thickness** | **Material** | **Area (m²)** | **Project Notes / Custom Specs** |
 
 ---
 
@@ -54,8 +54,7 @@ function doPost(e) {
       data.cordThickness || '',
       data.material || '',
       data.quantitySqm || '',
-      data.notes || '',
-      data.estimatedPrice || ''
+      data.notes || ''
     ];
 
     sheet.getRange(nextRow, 1, 1, row.length).setValues([row]);

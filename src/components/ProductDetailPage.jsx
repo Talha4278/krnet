@@ -126,7 +126,7 @@ const ProductDetailPage = ({
                 {/* Bottom quick spec strip overlay */}
                 <div className="absolute bottom-4 left-4 right-4 z-20 p-3 rounded-2xl bg-neutral-950/85 backdrop-blur-md border border-white/10 flex items-center justify-between text-xs font-mono">
                   <span className="text-neutral-400">Tensile: <strong className="text-red-400">{product.tensileStrength}</strong></span>
-                  <span className="text-neutral-400">UV Endurance: <strong className="text-emerald-400">{product.lifespan}</strong></span>
+                  <span className="text-neutral-400">Lifespan: <strong className="text-emerald-400">{product.lifespan}</strong></span>
                 </div>
               </div>
 
@@ -182,7 +182,7 @@ const ProductDetailPage = ({
                   <span className="text-lg font-black font-heading text-red-400">{product.tensileStrength.split(' ')[0]} {product.tensileStrength.split(' ')[1]}</span>
                 </div>
                 <div className="p-3.5 rounded-2xl bg-neutral-900/80 border border-white/10">
-                  <span className="text-[10px] text-neutral-400 uppercase font-mono block">UV Lifespan</span>
+                  <span className="text-[10px] text-neutral-400 uppercase font-mono block">Lifespan</span>
                   <span className="text-lg font-black font-heading text-emerald-400">{product.lifespan.split(' ')[0]}</span>
                 </div>
                 <div className="p-3.5 rounded-2xl bg-neutral-900/80 border border-white/10">
@@ -324,18 +324,13 @@ const ProductDetailPage = ({
             </div>
 
             <div className="flex items-center justify-between p-4 rounded-xl bg-slate-50 border border-slate-200">
-              <span className="text-neutral-600">Raw Material Polymer</span>
+              <span className="text-neutral-600">Material</span>
               <span className="font-bold text-neutral-950 text-right">{product.material}</span>
             </div>
 
             <div className="flex items-center justify-between p-4 rounded-xl bg-slate-50 border border-slate-200">
               <span className="text-neutral-600">Strand Tensile Break Load</span>
               <span className="font-bold text-red-600 text-right">{product.specs.knotBreakingStrength || product.tensileStrength}</span>
-            </div>
-
-            <div className="flex items-center justify-between p-4 rounded-xl bg-slate-50 border border-slate-200">
-              <span className="text-neutral-600">UV Degradation Rating</span>
-              <span className="font-bold text-emerald-700 text-right">{product.specs.uvRating || '500+ kLy UV Stabilized'}</span>
             </div>
 
             <div className="flex items-center justify-between p-4 rounded-xl bg-slate-50 border border-slate-200">
@@ -379,7 +374,7 @@ const ProductDetailPage = ({
               </div>
               <h4 className="font-bold text-white text-sm font-heading">Raw Material</h4>
               <p className="text-xs text-neutral-400 leading-relaxed font-light">
-                We select strong nylon, polyester or polyethylene yarn and check its quality, thickness and colour.
+                We select strong parachute and polyester yarn, plus nylon for football nets, and check its quality, thickness and colour.
               </p>
             </div>
 
@@ -428,7 +423,7 @@ const ProductDetailPage = ({
                 <h3 className="text-xl font-bold uppercase font-heading text-neutral-950">
                   B2B Export Logistics & Shipping Specifications
                 </h3>
-                <p className="text-xs text-neutral-600">Direct container load stuffing and air-cargo expedited dispatch</p>
+                <p className="text-xs text-neutral-600">Delivery by ship or by air</p>
               </div>
             </div>
 
@@ -442,8 +437,8 @@ const ProductDetailPage = ({
                 <span className="text-emerald-700 font-bold">{product.b2bInfo.leadTime}</span>
               </div>
               <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-xs space-y-1">
-                <span className="text-neutral-500 block text-[10px]">PORT OF EXPORT DISPATCH</span>
-                <span className="font-bold text-neutral-950">{product.b2bInfo.fobPort}</span>
+                <span className="text-neutral-500 block text-[10px]">SHIPPING OPTIONS</span>
+                <span className="font-bold text-neutral-950">{product.b2bInfo.shipping}</span>
               </div>
             </div>
 
@@ -484,7 +479,7 @@ const ProductDetailPage = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {relatedProducts.map(rel => {
-              const relHas3D = ['football-pro-5mm', 'cricket-cage-hdpe', 'hockey-impact-pro'].includes(rel.id);
+              const relHas3D = ['football-pro-5mm', 'cricket-cage', 'hockey-impact-pro'].includes(rel.id);
               return (
                 <div
                   key={rel.id}

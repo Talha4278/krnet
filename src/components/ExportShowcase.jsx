@@ -52,7 +52,7 @@ const ExportShowcase = () => {
                   Sialkot Export Node Hub
                 </span>
               </div>
-              <span className="text-[11px] text-neutral-500 font-mono">Air & Sea Cargo Ready</span>
+              <span className="text-[11px] text-neutral-500 font-mono">By Ship or By Air</span>
             </div>
 
             {/* Stylized SVG Map Container */}
@@ -153,7 +153,7 @@ const ExportShowcase = () => {
                 <div className="bg-slate-900 text-white p-4 rounded-xl border border-slate-800 space-y-2 shadow-md">
                   <span className="text-[10px] text-neutral-400 font-sans block uppercase tracking-wider font-semibold">Custom Clearance & Freight Support:</span>
                   <ul className="text-[11px] text-neutral-300 space-y-1 list-disc list-inside font-sans">
-                    <li>Full CIF & FOB Port Delivery Terms</li>
+                    <li>Delivery by ship or by air</li>
                     <li>Certificate of Origin from Sialkot Chamber of Commerce</li>
                     <li>Custom Containerized Packing for High-Density Rolls</li>
                   </ul>
