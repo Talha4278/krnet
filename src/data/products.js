@@ -134,7 +134,7 @@ export const PRODUCTS = [
     name: 'Hockey Net',
     category: 'Hockey',
     configuratorType: 'hockey',
-    tagline: 'FIH Standard Field Hockey Heavy Impact Goal Netting',
+    tagline: 'Field Hockey Heavy Impact Goal Netting',
     meshType: 'Square Knot Mesh',
     twineThickness: '4.5mm',
     material: 'Parachute / Polyester',
@@ -149,15 +149,14 @@ export const PRODUCTS = [
     features: [
       'Micro-aperture 40mm mesh prevents compact hockey ball passthrough and wedging',
       'Heavy-density braided knotting absorbs acute kinetic energy without excessive trampoline rebound',
-      'Optional 450mm reinforced bottom PVC wear-skirt prevents damage against goal timber backboards',
-      'Complies with International Hockey Federation (FIH) tournament regulations'
+      'Optional 450mm reinforced bottom PVC wear-skirt prevents damage against goal timber backboards'
     ],
     featured: false,
     specs: {
       meshSize: '40mm x 40mm Dense Square',
       knotType: 'Machine Precision Double Knot with Thermal Setting',
       colors: ['Optic White', 'Navy Blue', 'KR Crimson Red'],
-      dimensions: '3.66m x 2.14m x 1.2m (FIH Regulation Goal)',
+      dimensions: '3.66m x 2.14m x 1.2m (Full-Size Goal)',
       weight: '6.2 kg / set',
       temperatureRange: '-25°C to +70°C',
       knotBreakingStrength: '210 kgf (2.05 kN per strand)',
@@ -167,14 +166,14 @@ export const PRODUCTS = [
     configuratorOptions: {
       defaultDimensions: 'fih-standard',
       dimensionPresets: [
-        { label: 'FIH Official Goal (3.66m x 2.14m x 1.2m)', width: 3.66, height: 2.14, depth: 1.20, id: 'fih-standard' },
+        { label: 'Full-Size Goal (3.66m x 2.14m x 1.2m)', width: 3.66, height: 2.14, depth: 1.20, id: 'fih-standard' },
         { label: 'Deep Box Goal (3.66m x 2.14m x 1.5m)', width: 3.66, height: 2.14, depth: 1.50, id: 'deep-box' },
         { label: 'Youth Field Hockey (3.0m x 1.8m x 1.0m)', width: 3.00, height: 1.80, depth: 1.00, id: 'youth-hockey' },
         { label: 'Custom Hockey Goal Sizing', width: 3.66, height: 2.14, depth: 1.20, id: 'custom' }
       ],
       twineOptions: [
         { gauge: 3.5, label: '3.5mm Club Practice Grade', multiplier: 0.85, breakKgf: 165 },
-        { gauge: 4.5, label: '4.5mm Heavy FIH Pro Match (Default)', multiplier: 1.0, breakKgf: 210 },
+        { gauge: 4.5, label: '4.5mm Heavy Pro Match (Default)', multiplier: 1.0, breakKgf: 210 },
         { gauge: 5.0, label: '5.0mm Armored Extreme Impact', multiplier: 1.3, breakKgf: 250 }
       ],
       meshStyles: [
@@ -197,7 +196,7 @@ export const PRODUCTS = [
     name: 'Volleyball Net',
     category: 'Volleyball',
     configuratorType: 'volleyball',
-    tagline: 'FIVB Certified Professional Tournament Competition Net',
+    tagline: 'Professional Tournament Competition Net',
     meshType: 'Square Mesh',
     twineThickness: '3.5mm',
     material: 'Parachute / Polyester',
@@ -213,15 +212,14 @@ export const PRODUCTS = [
       'Quadruple-stitched heavy 0.6mm PVC vinyl headband for extreme tension without ripout',
       '38ft / 11.5m aircraft-grade steel cable core with 1,200 kgf tensile capacity',
       'Standard side antenna pockets with hook-and-loop velcro fastening tabs',
-      'Dense 100mm square knotless mesh with non-glare matte black finish',
-      'FIVB and NCAA competition compliance standard'
+      'Dense 100mm square knotless mesh with non-glare matte black finish'
     ],
     featured: true,
     specs: {
       meshSize: '100mm x 100mm Square Aperture',
       knotType: 'Knotless Precision Weave',
       colors: ['Matte Black Net with White Band'],
-      dimensions: '9.5m x 1.0m (FIVB Standard) with 11.5m steel cable',
+      dimensions: '9.5m x 1.0m with 11.5m steel cable',
       weight: '3.8 kg / net complete with cable',
       temperatureRange: '-20°C to +65°C',
       knotBreakingStrength: '195 kgf (Twine Break Load)',
@@ -231,8 +229,8 @@ export const PRODUCTS = [
     configuratorOptions: {
       defaultDimensions: 'fivb-indoor',
       dimensionPresets: [
-        { label: 'FIVB Indoor Regulation (9.5m x 1.0m)', length: 9.5, height: 1.0, id: 'fivb-indoor' },
-        { label: 'Olympic Beach Volleyball (8.5m x 1.0m)', length: 8.5, height: 1.0, id: 'beach-pro' },
+        { label: 'Full-Size Indoor (9.5m x 1.0m)', length: 9.5, height: 1.0, id: 'fivb-indoor' },
+        { label: 'Beach Volleyball (8.5m x 1.0m)', length: 8.5, height: 1.0, id: 'beach-pro' },
         { label: 'High School / Tournament Long (10.0m x 1.0m)', length: 10.0, height: 1.0, id: 'tournament-10' },
         { label: 'Custom Net Length', length: 9.5, height: 1.0, id: 'custom' }
       ],
@@ -242,7 +240,7 @@ export const PRODUCTS = [
         { gauge: 4.0, label: '4.0mm Heavy Duty Championship', multiplier: 1.25, breakKgf: 235 }
       ],
       meshStyles: [
-        { id: '100mm', label: '100mm FIVB Regulation Square', defaultAperture: 100 }
+        { id: '100mm', label: '100mm Square', defaultAperture: 100 }
       ],
       colors: ['Matte Black Net with White Band', 'All White', 'Red Trim & White Band'],
       materials: ['parachute', 'polyester']
@@ -275,7 +273,6 @@ export const PRODUCTS = [
     features: [
       'Custom woven by the square meter to match exact stadium suspension wire spans',
       'Aerodynamically optimized square apertures minimize wind drag on tall support masts',
-      'Flame-retardant NFPA 701 and DIN 4102 B1 fire rating options available for indoor arenas',
       'Continuous 10mm perimeter boundary rope machine-stitched along every outer edge',
       'Available with stainless steel snap hooks and tensioning carabiners every 300mm'
     ],
@@ -327,7 +324,7 @@ export const PRODUCTS = [
     name: 'Padel Net',
     category: 'Padel',
     configuratorType: 'padel',
-    tagline: 'FIP Compliant 10m Padel Court Netting & Panoramic Glass Buffer Mesh',
+    tagline: '10m Padel Court Netting & Panoramic Glass Buffer Mesh',
     meshType: 'High-Density Knotless Square',
     twineThickness: '3.5mm - 4.5mm',
     material: 'Parachute / Polyester',
@@ -338,9 +335,9 @@ export const PRODUCTS = [
       'https://images.unsplash.com/photo-1554068865-24cecd4e34b8?auto=format&fit=crop&w=800&q=80',
       'https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?auto=format&fit=crop&w=800&q=80'
     ],
-    description: 'Engineered specifically for modern panoramic padel tennis courts according to International Padel Federation (FIP) standards. Features heavy-duty 45mm knotless mesh with quad-stitched vinyl headbands, high-tension steel cable, and custom roof/upper wall ball-containment nets.',
+    description: 'Engineered specifically for modern panoramic padel tennis courts. Features heavy-duty 45mm knotless mesh with quad-stitched vinyl headbands, high-tension steel cable, and custom roof/upper wall ball-containment nets.',
     features: [
-      'FIP regulation 10.0m x 0.92m court net with heavy-duty white PVC coated headband',
+      '10.0m x 0.92m court net with heavy-duty white PVC coated headband',
       'Anti-sag 6mm PVC coated steel wire cable with brass eyelets and tensioning turnbuckles',
       'Knotless 45mm square mesh prevents ball entrapment and deflection distortions',
       'Optional 4m high upper cage containment netting for indoor/outdoor club courts',
@@ -350,7 +347,7 @@ export const PRODUCTS = [
       meshSize: '45mm x 45mm Knotless Square',
       knotType: 'High-Precision Interlocked Weave',
       colors: ['Matte Black Net with White Band', 'All White', 'Ocean Blue'],
-      dimensions: '10.0m x 0.92m (FIP Standard) / Custom Upper Enclosures',
+      dimensions: '10.0m x 0.92m / Custom Upper Enclosures',
       weight: '4.5 kg complete with cable',
       temperatureRange: '-30°C to +75°C',
       knotBreakingStrength: '210 kgf (2.05 kN per strand)',
@@ -360,18 +357,18 @@ export const PRODUCTS = [
     configuratorOptions: {
       defaultDimensions: 'fip-court',
       dimensionPresets: [
-        { label: 'FIP Regulation Court Net (10.0m x 0.92m)', length: 10.0, height: 0.92, id: 'fip-court' },
+        { label: 'Full-Size Court Net (10.0m x 0.92m)', length: 10.0, height: 0.92, id: 'fip-court' },
         { label: 'Upper Glass Buffer Cage (20m x 2m = 40 m²)', length: 20.0, height: 2.0, id: 'buffer-cage' },
         { label: 'Full Court Roof Canopy Net (20m x 10m = 200 m²)', length: 20.0, height: 10.0, id: 'roof-canopy' },
         { label: 'Custom Padel Dimensions', length: 10.0, height: 1.0, id: 'custom' }
       ],
       twineOptions: [
         { gauge: 3.0, label: '3.0mm Club Training Grade', multiplier: 0.85, breakKgf: 165 },
-        { gauge: 3.5, label: '3.5mm FIP Pro Tour Match (Default)', multiplier: 1.0, breakKgf: 210 },
+        { gauge: 3.5, label: '3.5mm Pro Match (Default)', multiplier: 1.0, breakKgf: 210 },
         { gauge: 4.5, label: '4.5mm Heavy Duty Club Enclosure', multiplier: 1.3, breakKgf: 260 }
       ],
       meshStyles: [
-        { id: '45mm', label: '45mm FIP Tournament Square', defaultAperture: 45 }
+        { id: '45mm', label: '45mm Tournament Square', defaultAperture: 45 }
       ],
       colors: ['Matte Black Net with White Band', 'All White', 'Ocean Blue'],
       materials: ['parachute', 'polyester']
