@@ -1,13 +1,13 @@
 export const PRODUCTS = [
   {
     id: 'football-pro-5mm',
-    name: 'Pro-Match Stadium Football Net',
+    name: 'Football Net',
     category: 'Football',
     configuratorType: 'football',
     tagline: 'FIFA Tournament Grade 11-a-side & Academy Goal Netting',
     meshType: 'Hexagonal Diamond',
     twineThickness: '5.0mm',
-    material: 'UV-Treated HDPE (High-Density Polyethylene)',
+    material: 'Parachute / Polyester / Nylon',
     tensileStrength: '240 kgf per strand',
     lifespan: '7-10 Years Outdoor',
     image: 'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=800&q=80',
@@ -20,7 +20,6 @@ export const PRODUCTS = [
     features: [
       'Engineered for standard full-size 7.32m x 2.44m FIFA stadium frames and youth goals',
       'Dual-lock hexagonal mesh weave dissipates kinetic impact evenly across adjacent nodes',
-      'Infused with 500+ kLy UV stabilizers for zero rot and 10-year outdoor weather endurance',
       'Reinforced 8mm overlocked braided border rope for sag-free attachment to goal tension bars',
       'Compliant with FIFA Stadium Regulations and EN 748 Safety Standards'
     ],
@@ -31,11 +30,10 @@ export const PRODUCTS = [
       colors: ['Pure White', 'KR Crimson & White Hex', 'Royal Blue & White', 'Fluorescent Yellow'],
       dimensions: '7.32m x 2.44m x 1.8m (Full Size 11-a-side)',
       weight: '8.4 kg / pair',
-      uvRating: '500+ kLy (UV Stabilized Masterbatch)',
       temperatureRange: '-35°C to +75°C',
       knotBreakingStrength: '240 kgf (2.35 kN per strand)',
       cordConstruction: '48-Ply Interlocked Braided Core',
-      borderRope: '8.0mm Heavy Braided Polypropylene with Brass Tie Eyelets'
+      borderRope: '8.0mm Heavy Braided Rope with Brass Tie Eyelets'
     },
     configuratorOptions: {
       defaultDimensions: '11v11',
@@ -57,25 +55,25 @@ export const PRODUCTS = [
         { id: 'box', label: 'Standard Square Box Mesh (100mm)', defaultAperture: 100 }
       ],
       colors: ['Pure White', 'KR Crimson & White Hex', 'Royal Blue & White', 'Fluorescent Yellow', 'Black & White'],
-      materials: ['hdpe', 'nylon']
+      materials: ['parachute', 'polyester', 'nylon']
     },
     b2bInfo: {
       moq: '25 Pairs / Custom Sizing Available',
       leadTime: '7-12 Business Days for standard batches',
       cartonPackaging: '2 Pairs per heavy waterproof export woven carton (60cm x 40cm x 35cm)',
       palletCapacity: '48 Cartons (96 Pairs) per standard Euro-pallet',
-      fobPort: 'Sialkot Dry Port / Karachi Sea Port'
+      shipping: 'By ship or by air'
     }
   },
   {
-    id: 'cricket-cage-hdpe',
-    name: 'Sialkot Master Cricket Cage Netting',
+    id: 'cricket-cage',
+    name: 'Cricket Net',
     category: 'Cricket',
     configuratorType: 'cricket',
     tagline: 'High-Impact Academy Batting Tunnel & Lane Enclosures',
     meshType: 'Square Mesh',
     twineThickness: '3.0mm',
-    material: 'High Tensile Nylon & HDPE Blend',
+    material: 'Parachute / Polyester',
     tensileStrength: '185 kgf per strand',
     lifespan: '8+ Years Outdoor',
     image: 'https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=800&q=80',
@@ -89,7 +87,6 @@ export const PRODUCTS = [
       'Narrow 45mm x 45mm aperture guarantees zero ball pass-through even from sharp pull shots',
       'Specialized energy-dispersing braid dampens ball rebound to keep batting practice safe',
       'Seamless one-piece roof and sidewall options to eliminate dangerous gap seams',
-      'High UV masterbatch prevents brittleness in intense tropical sun and humid monsoon climates',
       'ICC Academy specification approved for permanent outdoor frames and indoor batting cages'
     ],
     featured: true,
@@ -99,7 +96,6 @@ export const PRODUCTS = [
       colors: ['Dark Forest Green', 'Midnight Black', 'Optic White'],
       dimensions: 'Custom Enclosure Tunnels (12m x 3.6m x 3m)',
       weight: 'Custom roll sizing (~260 g/m²)',
-      uvRating: '550 kLy (Outdoor Weather Rated)',
       temperatureRange: '-30°C to +70°C',
       knotBreakingStrength: '185 kgf (1.81 kN per strand)',
       cordConstruction: '32-Ply High Tensile Braided Blend',
@@ -125,25 +121,25 @@ export const PRODUCTS = [
         { id: '40mm', label: '40mm Ultra-Dense Academy Guard', defaultAperture: 40 }
       ],
       colors: ['Dark Forest Green', 'Midnight Black', 'Optic White'],
-      materials: ['hdpe', 'nylon']
+      materials: ['parachute', 'polyester']
     },
     b2bInfo: {
       moq: '200 Square Meters / Custom Bay Configurations',
       leadTime: '8-14 Business Days',
-      cartonPackaging: 'Heavy duty UV protective export bales with reinforced polypropylene wrapping',
+      cartonPackaging: 'Heavy duty protective export bales with reinforced wrapping',
       palletCapacity: '1,200 Square Meters per standard shipping pallet',
-      fobPort: 'Sialkot Dry Port / Karachi Sea Port'
+      shipping: 'By ship or by air'
     }
   },
   {
     id: 'hockey-impact-pro',
-    name: 'Titan Hockey High-Velocity Netting',
+    name: 'Hockey Net',
     category: 'Hockey',
     configuratorType: 'hockey',
     tagline: 'FIH Standard Field Hockey Heavy Impact Goal Netting',
     meshType: 'Square Knot Mesh',
     twineThickness: '4.5mm',
-    material: 'UV-Treated Braided Polypropylene (PP)',
+    material: 'Parachute / Polyester',
     tensileStrength: '210 kgf per strand',
     lifespan: '6-8 Years',
     image: 'https://images.unsplash.com/photo-1580748141549-71748dbe0bdc?auto=format&fit=crop&w=800&q=80',
@@ -151,12 +147,11 @@ export const PRODUCTS = [
       'https://images.unsplash.com/photo-1580748141549-71748dbe0bdc?auto=format&fit=crop&w=800&q=80',
       'https://images.unsplash.com/photo-1515523110800-9415d13b84a8?auto=format&fit=crop&w=800&q=80'
     ],
-    description: 'Ultra-dense 40mm aperture knot pattern crafted specifically for field hockey ball strikes reaching over 130 km/h. Reinforced with high-abrasion braided polypropylene and heavy vinyl bottom wear skirts to resist backboard friction.',
+    description: 'Ultra-dense 40mm aperture knot pattern crafted specifically for field hockey ball strikes reaching over 130 km/h. Reinforced with high-abrasion braided cord and heavy vinyl bottom wear skirts to resist backboard friction.',
     features: [
       'Micro-aperture 40mm mesh prevents compact hockey ball passthrough and wedging',
       'Heavy-density braided knotting absorbs acute kinetic energy without excessive trampoline rebound',
       'Optional 450mm reinforced bottom PVC wear-skirt prevents damage against goal timber backboards',
-      'Zero moisture absorption keeps netting lightweight even during wet artificial turf watering',
       'Complies with International Hockey Federation (FIH) tournament regulations'
     ],
     featured: false,
@@ -166,7 +161,6 @@ export const PRODUCTS = [
       colors: ['Optic White', 'Navy Blue', 'KR Crimson Red'],
       dimensions: '3.66m x 2.14m x 1.2m (FIH Regulation Goal)',
       weight: '6.2 kg / set',
-      uvRating: '450 kLy Polypropylene Blend',
       temperatureRange: '-25°C to +70°C',
       knotBreakingStrength: '210 kgf (2.05 kN per strand)',
       cordConstruction: '36-Ply Intertwined Braid',
@@ -190,25 +184,25 @@ export const PRODUCTS = [
         { id: '45mm', label: '45mm Tournament Standard', defaultAperture: 45 }
       ],
       colors: ['Optic White', 'Navy Blue', 'KR Crimson Red', 'Dark Green'],
-      materials: ['pp', 'nylon']
+      materials: ['parachute', 'polyester']
     },
     b2bInfo: {
       moq: '20 Goal Sets',
       leadTime: '6-10 Business Days',
       cartonPackaging: '1 Set per polybag, 5 Sets per master export carton',
       palletCapacity: '35 Master Cartons per container pallet',
-      fobPort: 'Sialkot Dry Port / Karachi Sea Port'
+      shipping: 'By ship or by air'
     }
   },
   {
     id: 'volleyball-champ-net',
-    name: 'Olympic Tournament Volleyball Net',
+    name: 'Volleyball Net',
     category: 'Volleyball',
     configuratorType: 'volleyball',
     tagline: 'FIVB Certified Professional Tournament Competition Net',
     meshType: 'Square Mesh',
     twineThickness: '3.5mm',
-    material: 'Heavy Duty Nylon with Canvas Band',
+    material: 'Parachute / Polyester',
     tensileStrength: '195 kgf',
     lifespan: '5-7 Years',
     image: 'https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?auto=format&fit=crop&w=800&q=80',
@@ -231,10 +225,9 @@ export const PRODUCTS = [
       colors: ['Matte Black Net with White Band'],
       dimensions: '9.5m x 1.0m (FIVB Standard) with 11.5m steel cable',
       weight: '3.8 kg / net complete with cable',
-      uvRating: '400 kLy UV-Treated Nylon',
       temperatureRange: '-20°C to +65°C',
       knotBreakingStrength: '195 kgf (Twine Break Load)',
-      cordConstruction: 'High-Elasticity Braided Nylon',
+      cordConstruction: 'High-Elasticity Braided Cord',
       borderRope: 'Heavy 3-inch Vinyl Top Band & 2-inch Bottom Canvas'
     },
     configuratorOptions: {
@@ -254,25 +247,25 @@ export const PRODUCTS = [
         { id: '100mm', label: '100mm FIVB Regulation Square', defaultAperture: 100 }
       ],
       colors: ['Matte Black Net with White Band', 'All White', 'Red Trim & White Band'],
-      materials: ['nylon', 'pp']
+      materials: ['parachute', 'polyester']
     },
     b2bInfo: {
       moq: '30 Units',
       leadTime: '5-9 Business Days',
       cartonPackaging: 'Individually boxed with cable & side tension ropes, 10 units per export carton',
       palletCapacity: '40 Cartons per standard export pallet',
-      fobPort: 'Sialkot Dry Port / Karachi Sea Port'
+      shipping: 'By ship or by air'
     }
   },
   {
     id: 'barrier-stadium-containment',
-    name: 'Perimeter Stadium Barrier & Safety Netting',
-    category: 'Barrier Nets',
+    name: 'Barrier Net',
+    category: 'Barrier',
     configuratorType: 'barrier',
     tagline: 'High-Strength Spectator Safety & Field Perimeter Boundary Netting',
     meshType: 'Square Grid',
     twineThickness: '2.5mm - 6.0mm Custom',
-    material: 'Flame Retardant UV-HDPE',
+    material: 'Parachute / Polyester',
     tensileStrength: '160 - 320 kgf',
     lifespan: '10+ Years',
     image: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=800&q=80',
@@ -295,10 +288,9 @@ export const PRODUCTS = [
       colors: ['Midnight Black', 'Forest Green', 'Translucent White', 'KR Crimson Red'],
       dimensions: 'Custom Manufactured by the Square Meter (Up to 150m runs)',
       weight: '120g - 450g / m² depending on twine gauge',
-      uvRating: '650+ kLy UV-Stabilized Masterbatch',
       temperatureRange: '-40°C to +80°C',
       knotBreakingStrength: '160 - 320 kgf (1.57 - 3.14 kN)',
-      cordConstruction: 'Polymer Braided Core with High Abrasion Jacket',
+      cordConstruction: 'Braided Core with High Abrasion Jacket',
       borderRope: '10mm Heavy Machine-Overlocked Selvage with Grommets'
     },
     configuratorOptions: {
@@ -322,25 +314,25 @@ export const PRODUCTS = [
         { id: '120mm', label: '120mm Stadium Crowd & Roof Barrier', defaultAperture: 120 }
       ],
       colors: ['Midnight Black', 'Forest Green', 'Translucent White', 'KR Crimson Red'],
-      materials: ['hdpe', 'nylon']
+      materials: ['parachute', 'polyester']
     },
     b2bInfo: {
       moq: '300 Square Meters',
       leadTime: '8-14 Business Days',
-      cartonPackaging: 'High density UV-wrapped export bales on heavy wooden skids',
+      cartonPackaging: 'High density wrapped export bales on heavy wooden skids',
       palletCapacity: '2,500 Square Meters per container pallet',
-      fobPort: 'Sialkot Dry Port / Karachi Sea Port'
+      shipping: 'By ship or by air'
     }
   },
   {
     id: 'padel-court-pro-net',
-    name: 'Pro-Tour Padel Court & Enclosure Netting',
+    name: 'Padel Net',
     category: 'Padel',
     configuratorType: 'padel',
     tagline: 'FIP Compliant 10m Padel Court Netting & Panoramic Glass Buffer Mesh',
     meshType: 'High-Density Knotless Square',
     twineThickness: '3.5mm - 4.5mm',
-    material: 'UV-Treated Braided Polypropylene & High Tenacity Nylon',
+    material: 'Parachute / Polyester',
     tensileStrength: '210 kgf per strand',
     lifespan: '7+ Years Outdoor',
     image: 'https://images.unsplash.com/photo-1554068865-24cecd4e34b8?auto=format&fit=crop&w=800&q=80',
@@ -354,7 +346,6 @@ export const PRODUCTS = [
       'Anti-sag 6mm PVC coated steel wire cable with brass eyelets and tensioning turnbuckles',
       'Knotless 45mm square mesh prevents ball entrapment and deflection distortions',
       'Optional 4m high upper cage containment netting for indoor/outdoor club courts',
-      'UV-stabilized for extreme sun exposure in Mediterranean and Middle Eastern climates'
     ],
     featured: true,
     specs: {
@@ -363,10 +354,9 @@ export const PRODUCTS = [
       colors: ['Matte Black Net with White Band', 'All White', 'Ocean Blue'],
       dimensions: '10.0m x 0.92m (FIP Standard) / Custom Upper Enclosures',
       weight: '4.5 kg complete with cable',
-      uvRating: '550+ kLy UV Stabilized Masterbatch',
       temperatureRange: '-30°C to +75°C',
       knotBreakingStrength: '210 kgf (2.05 kN per strand)',
-      cordConstruction: '36-Ply Intertwined Braided Polypropylene',
+      cordConstruction: '36-Ply Intertwined Braid',
       borderRope: 'Heavy 3-inch Vinyl Headband & Reinforced Overlocked Edges'
     },
     configuratorOptions: {
@@ -386,25 +376,25 @@ export const PRODUCTS = [
         { id: '45mm', label: '45mm FIP Tournament Square', defaultAperture: 45 }
       ],
       colors: ['Matte Black Net with White Band', 'All White', 'Ocean Blue'],
-      materials: ['pp', 'nylon']
+      materials: ['parachute', 'polyester']
     },
     b2bInfo: {
       moq: '25 Units / Custom Court Packs',
       leadTime: '6-10 Business Days',
       cartonPackaging: 'Heavy duty individual cartons with tensioning cables',
       palletCapacity: '40 Cartons per standard export pallet',
-      fobPort: 'Sialkot Dry Port / Karachi Sea Port'
+      shipping: 'By ship or by air'
     }
   },
   {
-    id: 'safety-industrial-fall-arrest',
-    name: 'Industrial Fall-Arrest & Safety Netting',
+    id: 'safety-industrial',
+    name: 'Safety Net',
     category: 'Safety',
     configuratorType: 'safety',
-    tagline: 'EN 1263-1 Standard Heavy-Duty Construction & Warehouse Fall Catch System',
+    tagline: 'Heavy-Duty Netting for Construction & Warehouse Debris',
     meshType: 'High-Energy Absorption Knotted Grid',
     twineThickness: '5.0mm - 6.0mm High Tensile',
-    material: 'High-Tenacity Virgin Polyamide (Nylon 6.6) & High-Elasticity HDPE',
+    material: 'Parachute / Polyester',
     tensileStrength: '350+ kgf per strand (High Energy Absorption)',
     lifespan: '8-10 Years Heavy Duty',
     image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80',
@@ -412,26 +402,22 @@ export const PRODUCTS = [
       'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80',
       'https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=800&q=80'
     ],
-    description: 'Certified industrial safety netting engineered in Sialkot according to EN 1263-1 (System S) standards. Designed for personnel fall arrest on high-rise construction sites, bridge building, scaffolding, and warehouse rack fall protection.',
+    description: 'Industrial netting made in Sialkot to help contain debris, tools and loose materials on construction sites, bridges, scaffolding and warehouse racks.',
     features: [
-      'Certified under EN 1263-1 / OSHA standards for personnel fall-arrest up to 6m drop height',
-      '12mm heavy braided poly perimeter border rope with minimum 30 kN breaking load',
-      'Energy-dissipating knot construction decelerates falling masses smoothly without sudden shock rebound',
-      'Optional micro-debris overlay mesh (20mm) prevents hand tools and rubble from falling through',
-      'Includes tracking test cords for mandatory annual elongation and tensile safety audits'
+      '12mm heavy braided perimeter border rope',
+      'Optional micro-debris overlay mesh (20mm) for hand tools and rubble'
     ],
     featured: true,
     specs: {
-      meshSize: '60mm / 100mm Certified Apertures',
+      meshSize: '60mm / 100mm Apertures',
       knotType: 'High Tensile Double Knotted Machine Weave',
       colors: ['Safety Blue with Red Border', 'High-Vis Orange', 'Industrial Black'],
       dimensions: '5m x 10m / 7m x 15m / Custom Rig Spans',
       weight: '380g - 650g / m²',
-      uvRating: '600+ kLy UV & Weather Resisting Treatment',
       temperatureRange: '-35°C to +80°C',
       knotBreakingStrength: '350+ kgf (3.43 kN per strand)',
-      cordConstruction: 'Nylon 6.6 High-Tenacity Multi-Filament Core',
-      borderRope: '12.0mm Heavy Braided Polypropylene with Tested 30 kN Break Load'
+      cordConstruction: 'High-Tenacity Multi-Filament Core',
+      borderRope: '12.0mm Heavy Braided Rope'
     },
     configuratorOptions: {
       defaultDimensions: 'system-s-10',
@@ -443,33 +429,33 @@ export const PRODUCTS = [
       ],
       twineOptions: [
         { gauge: 4.5, label: '4.5mm Debris & Material Catch', multiplier: 0.85, breakKgf: 260 },
-        { gauge: 5.0, label: '5.0mm EN 1263-1 Standard Personnel Fall (Default)', multiplier: 1.0, breakKgf: 350 },
+        { gauge: 5.0, label: '5.0mm Standard Industrial Net (Default)', multiplier: 1.0, breakKgf: 350 },
         { gauge: 6.0, label: '6.0mm Heavy Armored Offshore Safety Net', multiplier: 1.35, breakKgf: 440 }
       ],
       meshStyles: [
-        { id: '60mm', label: '60mm Heavy Personnel Fall Arrest', defaultAperture: 60 },
-        { id: '100mm', label: '100mm EN 1263-1 System S', defaultAperture: 100 }
+        { id: '60mm', label: '60mm Heavy Industrial Square', defaultAperture: 60 },
+        { id: '100mm', label: '100mm Standard Industrial Square', defaultAperture: 100 }
       ],
       colors: ['Safety Blue with Red Border', 'High-Vis Orange', 'Industrial Black'],
-      materials: ['nylon', 'hdpe']
+      materials: ['parachute', 'polyester']
     },
     b2bInfo: {
       moq: '150 Square Meters / Custom Rig Packs',
       leadTime: '8-12 Business Days',
-      cartonPackaging: 'Baled in heavy waterproof export wrapping with safety test tags',
+      cartonPackaging: 'Baled in heavy waterproof export wrapping',
       palletCapacity: '1,000 Square Meters per container pallet',
-      fobPort: 'Sialkot Dry Port / Karachi Sea Port'
+      shipping: 'By ship or by air'
     }
   },
   {
     id: 'golf-baffle-impact-cage',
-    name: 'Master Golf Impact Baffle & Simulator Netting',
+    name: 'Golf Net',
     category: 'Golf',
     configuratorType: 'golf',
     tagline: 'High-Velocity 20mm Micro-Aperture Golf Driving Range & Simulator Cage',
     meshType: 'High-Density Archery Grade Micro-Mesh',
     twineThickness: '2.5mm - 3.2mm',
-    material: 'High-Impact UV Stabilized Polyethylene & Braided Nylon',
+    material: 'Parachute / Polyester',
     tensileStrength: '175 kgf per strand',
     lifespan: '8+ Years Outdoor / Lifetime Indoor',
     image: 'https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=800&q=80',
@@ -492,11 +478,10 @@ export const PRODUCTS = [
       colors: ['Midnight Black', 'Forest Green', 'Indoor Studio White'],
       dimensions: '3m x 3m x 3m Simulator Bay / Custom Range Spans (Up to 100m)',
       weight: '210g - 360g / m²',
-      uvRating: '600+ kLy UV Stabilized',
       temperatureRange: '-25°C to +75°C',
       knotBreakingStrength: '175 kgf (High Velocity Puncture Resistance)',
-      cordConstruction: '30-Ply Intertwined Braided Polyethylene',
-      borderRope: '8.0mm Heavy Overlocked Polypropylene Border with Eyelets'
+      cordConstruction: '30-Ply Intertwined Braid',
+      borderRope: '8.0mm Heavy Overlocked Border with Eyelets'
     },
     configuratorOptions: {
       defaultDimensions: 'sim-bay-3',
@@ -515,14 +500,14 @@ export const PRODUCTS = [
         { id: '20mm', label: '20mm Anti-Pass Through Golf Micro-Square', defaultAperture: 20 }
       ],
       colors: ['Midnight Black', 'Forest Green', 'Indoor Studio White'],
-      materials: ['hdpe', 'nylon']
+      materials: ['parachute', 'polyester']
     },
     b2bInfo: {
       moq: '100 Square Meters / Custom Simulator Bay Kits',
       leadTime: '6-10 Business Days',
-      cartonPackaging: 'Heavy duty UV protective export bales with reinforced corner edging',
+      cartonPackaging: 'Heavy duty protective export bales with reinforced corner edging',
       palletCapacity: '1,500 Square Meters per container pallet',
-      fobPort: 'Sialkot Dry Port / Karachi Sea Port'
+      shipping: 'By ship or by air'
     }
   }
 ];
@@ -542,24 +527,20 @@ export const COMPLIANCE_BADGES = [
   { title: 'Sialkot Craftsmanship', desc: 'Over 40 years of precision net spinning & hand-finishing heritage', icon: 'Flame' }
 ];
 
-export const materials = [
-  {
-    name: 'UV-Treated Virgin HDPE (High-Density Polyethylene)',
-    short: 'HDPE 500 kLy',
-    description: 'Rot-proof virgin polymer infused with 500+ kLy UV stabilizers. 10-year outdoor stadium endurance.',
+export const MATERIALS = {
+  parachute: {
+    name: 'Parachute',
+    description: 'Strong, lightweight yarn with a smooth finish.',
     color: '#C8102E',
   },
-  {
-    name: 'High-Tenacity Braided Nylon (Polyamide 6.6)',
-    short: 'Nylon PA 6.6',
-    description: 'Superior kinetic shock absorption and elastic memory. Ideal for high-velocity ball strikes.',
-    color: '#3B82F6',
-  },
-  {
-    name: 'Braided Knotless Polypropylene (PP)',
-    short: 'Braided PP',
-    description: 'Ultra-lightweight knotless weave with zero moisture retention and high drag resistance.',
+  polyester: {
+    name: 'Polyester',
+    description: 'Tough yarn that holds its shape and size.',
     color: '#10B981',
   },
-];
-
+  nylon: {
+    name: 'Nylon',
+    description: 'Strong, flexible yarn that absorbs hard shots.',
+    color: '#3B82F6',
+  },
+};

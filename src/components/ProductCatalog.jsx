@@ -6,7 +6,7 @@ const ProductCatalog = ({ onNavigateToProduct, onOpenQuoteWithProduct }) => {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [activeModalProduct, setActiveModalProduct] = useState(null);
 
-  const categories = ['All', 'Football', 'Cricket', 'Hockey', 'Padel', 'Golf', 'Safety', 'Volleyball', 'Barrier Nets'];
+  const categories = ['All', 'Football', 'Cricket', 'Hockey', 'Padel', 'Golf', 'Safety', 'Volleyball', 'Barrier'];
 
   const filteredProducts = selectedCategory === 'All'
     ? PRODUCTS
@@ -14,11 +14,11 @@ const ProductCatalog = ({ onNavigateToProduct, onOpenQuoteWithProduct }) => {
 
   const productsWith3D = [
     'football-pro-5mm',
-    'cricket-cage-hdpe',
+    'cricket-cage',
     'hockey-impact-pro',
     'padel-court-pro-net',
     'golf-baffle-impact-cage',
-    'safety-industrial-fall-arrest'
+    'safety-industrial'
   ];
 
   return (
@@ -135,7 +135,7 @@ const ProductCatalog = ({ onNavigateToProduct, onOpenQuoteWithProduct }) => {
                         <span className="text-red-700 font-bold">{product.tensileStrength.split(' ')[0]} {product.tensileStrength.split(' ')[1]}</span>
                       </div>
                       <div className="bg-slate-100 p-2 rounded-xl border border-slate-200">
-                        <span className="text-neutral-500 block text-[9px]">UV LIFESPAN</span>
+                        <span className="text-neutral-500 block text-[9px]">LIFESPAN</span>
                         <span className="text-emerald-700 font-bold">{product.lifespan.split(' ')[0]}</span>
                       </div>
                     </div>

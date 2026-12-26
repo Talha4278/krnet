@@ -61,8 +61,7 @@ export const submitQuoteToGoogleSheet = async (data) => {
     cordThickness: data.cordThickness || '',
     material: data.material || '',
     quantitySqm: data.quantitySqm || '',
-    notes: data.notes || '',
-    estimatedPrice: data.estimatedPrice || 'N/A'
+    notes: data.notes || ''
   };
 
   // 1. Always save locally first to prevent data loss

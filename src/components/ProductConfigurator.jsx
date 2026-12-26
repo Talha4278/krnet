@@ -1,35 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { Sliders, Shield, Zap, Check, ArrowRight, CheckCircle2 } from 'lucide-react';
-
-const RAW_MATERIALS = {
-  hdpe: {
-    name: 'UV-Treated Virgin HDPE',
-    badge: 'BEST FOR OUTDOOR STADIUMS',
-    uvRating: '500+ kLy UV Stabilized',
-    moistureAbsorption: '0.01% (Waterproof)',
-    durabilityRating: '10 Years',
-    desc: 'Virgin high-density polyethylene polymer with carbon UV masterbatch. Impervious to water absorption, rot, and severe frost.',
-    priceMultiplier: 1.0
-  },
-  nylon: {
-    name: 'High-Elasticity Nylon 6',
-    badge: 'MAXIMUM IMPACT SHOCK ABSORPTION',
-    uvRating: '380 kLy UV Treated',
-    moistureAbsorption: '3.5% (High Elastic Flex)',
-    durabilityRating: '8 Years',
-    desc: 'Deep elastic elongation fibers that absorb extreme kinetic velocity from close-range strikes without plastic deformation or sagging.',
-    priceMultiplier: 1.25
-  },
-  pp: {
-    name: 'Braided Polypropylene (PP)',
-    badge: 'LIGHTWEIGHT & KNOTLESS SMOOTH',
-    uvRating: '420 kLy UV Treated',
-    moistureAbsorption: '0.05% (Lightweight)',
-    durabilityRating: '7 Years',
-    desc: 'Ultra-smooth high-tenacity braided polypropylene. Exceptional knot stability, low drag, and easy handling.',
-    priceMultiplier: 1.15
-  }
-};
+import { MATERIALS } from '../data/products';
 
 const ProductConfigurator = ({ product, onOpenQuoteWithSpec, theme = 'light' }) => {
   const cfg = product.configuratorOptions || {};
@@ -40,7 +11,7 @@ const ProductConfigurator = ({ product, onOpenQuoteWithSpec, theme = 'light' }) 
   const [selectedTwine, setSelectedTwine] = useState(
     cfg.twineOptions?.find(t => t.gauge === parseFloat(product.twineThickness)) || cfg.twineOptions?.[1] || { gauge: 4.0, multiplier: 1.0, breakKgf: 200 }
   );
-  const [selectedMaterial, setSelectedMaterial] = useState(cfg.materials?.[0] || 'hdpe');
+  const [selectedMaterial, setSelectedMaterial] = useState(cfg.materials?.[0] || 'parachute');
   const [selectedColor, setSelectedColor] = useState(cfg.colors?.[0] || 'Pure White');
 
   // Sport-specific states
@@ -73,7 +44,6 @@ const ProductConfigurator = ({ product, onOpenQuoteWithSpec, theme = 'light' }) 
   const [volleyPreset, setVolleyPreset] = useState(cfg.dimensionPresets?.[0]?.id || 'fivb-indoor');
   const [volleyL, setVolleyL] = useState(9.5);
   const [headbandType, setHeadbandType] = useState('3-inch Heavy Vinyl Canvas');
-  const [cableType, setCableType] = useState('PVC-Coated Steel Wire Rope (11.5m)');
   const [antennaPockets, setAntennaPockets] = useState(true);
 
   // Stadium Barrier
@@ -81,16 +51,13 @@ const ProductConfigurator = ({ product, onOpenQuoteWithSpec, theme = 'light' }) 
   const [barrierL, setBarrierL] = useState(50);
   const [barrierH, setBarrierH] = useState(6);
   const [barrierMesh, setBarrierMesh] = useState('100mm');
-  const [flameRetardant, setFlameRetardant] = useState(false);
   const [borderRopeGauge, setBorderRopeGauge] = useState('10mm Heavy Machine-Overlocked');
 
-  const materialObj = RAW_MATERIALS[selectedMaterial] || RAW_MATERIALS.hdpe;
+  const materialObj = MATERIALS[selectedMaterial] || MATERIALS.parachute;
 
   // Dynamic engineering calculation
   const calculations = useMemo(() => {
     let area = 0;
-    let unitLabel = 'per pair';
-    let basePrice = 85;
     let totalWeight = 8.4;
     let tensileKgf = selectedTwine.breakKgf || 220;
 
@@ -101,15 +68,11 @@ const ProductConfigurator = ({ product, onOpenQuoteWithSpec, theme = 'light' }) 
       const d = goalPreset === 'custom' ? customGoalD : presetObj?.depth || 1.80;
       
       area = Math.round(2 * (w * h + 2 * (0.5 * h * d + h * d) + w * d));
-      unitLabel = 'per pair of goals (2 nets)';
-      basePrice = Math.round(110 * selectedTwine.multiplier * materialObj.priceMultiplier * (meshStyle === 'hex' ? 1.15 : 1.0));
       totalWeight = (area * selectedTwine.gauge * 0.08).toFixed(1);
       tensileKgf = Math.round(selectedTwine.breakKgf * (selectedMaterial === 'nylon' ? 1.15 : 1.0));
 
       return {
         area,
-        unitLabel,
-        estimatedPrice: basePrice,
         totalWeight,
         tensileKgf,
         dimensionsDesc: `${w}m (W) x ${h}m (H) x ${d}m (D)`,
@@ -123,17 +86,11 @@ const ProductConfigurator = ({ product, onOpenQuoteWithSpec, theme = 'light' }) 
       const h = cricketPreset === 'custom' ? cricketH : presetObj?.height || 3.0;
 
       area = Math.round((2 * l * h) + (w * h) + (includeRoof ? (l * w) : 0));
-      unitLabel = 'complete cage enclosure';
-      const baffleCost = includeBaffle ? 45 : 0;
-      const pricePerSqm = (1.95 * selectedTwine.multiplier * materialObj.priceMultiplier * (cricketMesh === '40mm' ? 1.2 : 1.0));
-      basePrice = Math.round(area * pricePerSqm + baffleCost);
       totalWeight = ((area * (selectedTwine.gauge * selectedTwine.gauge * 22)) / 1000).toFixed(1);
       tensileKgf = Math.round(selectedTwine.breakKgf * (selectedMaterial === 'nylon' ? 1.12 : 1.0));
 
       return {
         area,
-        unitLabel,
-        estimatedPrice: basePrice,
         totalWeight,
         tensileKgf,
         dimensionsDesc: `${l}m (L) x ${w}m (W) x ${h}m (H) [${area} m²]`,
@@ -147,16 +104,11 @@ const ProductConfigurator = ({ product, onOpenQuoteWithSpec, theme = 'light' }) 
       const d = hockeyPreset === 'custom' ? hockeyD : presetObj?.depth || 1.20;
 
       area = Math.round(w * h + 2 * (h * d) + w * d);
-      unitLabel = 'per goal set';
-      const skirtCost = includeWearSkirt ? 25 : 0;
-      basePrice = Math.round((95 * selectedTwine.multiplier * materialObj.priceMultiplier) + skirtCost);
       totalWeight = (area * selectedTwine.gauge * 0.12).toFixed(1);
       tensileKgf = Math.round(selectedTwine.breakKgf * (selectedMaterial === 'nylon' ? 1.15 : 1.0));
 
       return {
         area,
-        unitLabel,
-        estimatedPrice: basePrice,
         totalWeight,
         tensileKgf,
         dimensionsDesc: `${w}m (W) x ${h}m (H) x ${d}m (D)`,
@@ -168,15 +120,11 @@ const ProductConfigurator = ({ product, onOpenQuoteWithSpec, theme = 'light' }) 
       const l = volleyPreset === 'custom' ? volleyL : presetObj?.length || 9.5;
       const h = 1.0;
       area = Math.round(l * h);
-      unitLabel = 'per competition net';
-      basePrice = Math.round(75 * selectedTwine.multiplier * (cableType.includes('Kevlar') ? 1.2 : 1.0));
       totalWeight = 3.8;
       tensileKgf = selectedTwine.breakKgf;
 
       return {
         area,
-        unitLabel,
-        estimatedPrice: basePrice,
         totalWeight,
         tensileKgf,
         dimensionsDesc: `${l}m (L) x 1.0m (H)`,
@@ -188,18 +136,11 @@ const ProductConfigurator = ({ product, onOpenQuoteWithSpec, theme = 'light' }) 
       const l = barrierPreset === 'custom' ? barrierL : presetObj?.length || 50;
       const h = barrierPreset === 'custom' ? barrierH : presetObj?.height || 6;
       area = Math.round(l * h);
-      unitLabel = `per ${area} m² perimeter run`;
-      const frMultiplier = flameRetardant ? 1.25 : 1.0;
-      const apertureFactor = barrierMesh === '25mm' ? 1.8 : barrierMesh === '45mm' ? 1.3 : 1.0;
-      const pricePerSqm = (1.45 * selectedTwine.multiplier * materialObj.priceMultiplier * apertureFactor * frMultiplier);
-      basePrice = Math.round(area * pricePerSqm);
       totalWeight = (area * selectedTwine.gauge * 0.05).toFixed(1);
       tensileKgf = Math.round(selectedTwine.breakKgf * (selectedMaterial === 'nylon' ? 1.15 : 1.0));
 
       return {
         area,
-        unitLabel,
-        estimatedPrice: basePrice,
         totalWeight,
         tensileKgf,
         dimensionsDesc: `${l}m (Length) x ${h}m (Height) = ${area} m²`,
@@ -210,9 +151,9 @@ const ProductConfigurator = ({ product, onOpenQuoteWithSpec, theme = 'light' }) 
     configuratorType, goalPreset, customGoalW, customGoalH, customGoalD, meshStyle, boxNetProfile,
     cricketPreset, cricketL, cricketW, cricketH, cricketMesh, includeBaffle, includeRoof,
     hockeyPreset, hockeyW, hockeyH, hockeyD, hockeyMesh, includeWearSkirt,
-    volleyPreset, volleyL, headbandType, cableType, antennaPockets,
-    barrierPreset, barrierL, barrierH, barrierMesh, flameRetardant, borderRopeGauge,
-    selectedTwine, selectedMaterial, selectedColor, materialObj, cfg, product.name
+    volleyPreset, volleyL, headbandType, antennaPockets,
+    barrierPreset, barrierL, barrierH, barrierMesh, borderRopeGauge,
+    selectedTwine, selectedMaterial, selectedColor, cfg, product.name
   ]);
 
   const handleRequestQuote = () => {
@@ -224,7 +165,10 @@ const ProductConfigurator = ({ product, onOpenQuoteWithSpec, theme = 'light' }) 
       color: selectedColor,
       dimensions: calculations.dimensionsDesc,
       tensileKgf: `${calculations.tensileKgf} kgf / strand`,
-      estimatedPrice: `$${calculations.estimatedPrice}`,
+      options: [
+        configuratorType === 'cricket' && includeBaffle && 'Strike baffle backsheet',
+        configuratorType === 'hockey' && includeWearSkirt && '450mm backboard skirt'
+      ].filter(Boolean).join(', '),
       notes: `Custom Engineered Specification for ${product.name}: ${calculations.summaryText}. Weight: ~${calculations.totalWeight}kg.`
     });
   };
@@ -257,7 +201,7 @@ const ProductConfigurator = ({ product, onOpenQuoteWithSpec, theme = 'light' }) 
             Customize <span className="text-red-600">{product.name}</span>
           </h3>
           <p className={`text-xs font-light mt-1 ${isLight ? 'text-neutral-600' : 'text-neutral-400'}`}>
-            Configure custom goal frame sizing, twine gauge, polymer weave, and get live tensile strength and B2B pricing.
+            Configure custom goal frame sizing, twine gauge and material, and see live tensile strength.
           </p>
         </div>
 
@@ -642,7 +586,7 @@ const ProductConfigurator = ({ product, onOpenQuoteWithSpec, theme = 'light' }) 
                     }`}
                   >
                     <div>
-                      <div className="font-bold">Heavy-Duty Strike Baffle Backsheet (+45)</div>
+                      <div className="font-bold">Heavy-Duty Strike Baffle Backsheet</div>
                       <div className={`text-[10px] ${isLight ? 'text-neutral-500' : 'text-neutral-400'}`}>Extra reinforcement drop sheet directly behind the batter</div>
                     </div>
                     {includeBaffle && <CheckCircle2 className="w-5 h-5 text-red-600" />}
@@ -710,18 +654,18 @@ const ProductConfigurator = ({ product, onOpenQuoteWithSpec, theme = 'light' }) 
 
           </div>
 
-          {/* 4. Raw Material Polymers */}
+          {/* 4. Material */}
           <div className={`p-5 rounded-2xl border ${
             isLight ? 'bg-slate-50 border-slate-200' : 'bg-neutral-950/60 border-white/10'
           }`}>
             <label className={`block text-xs font-bold uppercase tracking-wider mb-3 ${
               isLight ? 'text-neutral-900' : 'text-neutral-200'
             }`}>
-              4. Raw Material Polymer
+              4. Material
             </label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className={`grid grid-cols-1 gap-3 ${cfg.materials?.length > 2 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
               {cfg.materials?.map(matKey => {
-                const mat = RAW_MATERIALS[matKey] || RAW_MATERIALS.hdpe;
+                const mat = MATERIALS[matKey] || MATERIALS.parachute;
                 const isSelected = selectedMaterial === matKey;
                 return (
                   <button
@@ -737,13 +681,6 @@ const ProductConfigurator = ({ product, onOpenQuoteWithSpec, theme = 'light' }) 
                   >
                     <div>
                       <div className="text-xs font-bold mb-0.5">{mat.name}</div>
-                      <div className={`text-[10px] font-mono font-semibold ${isSelected ? 'text-red-100' : 'text-red-600'}`}>{mat.badge}</div>
-                    </div>
-                    <div className={`mt-2 text-[10px] border-t pt-1.5 flex items-center justify-between font-mono ${
-                      isSelected ? 'border-white/20 text-white/90' : isLight ? 'border-slate-200 text-neutral-500' : 'border-white/10 text-neutral-400'
-                    }`}>
-                      <span>UV Rating: {mat.uvRating.split(' ')[0]}</span>
-                      <span className={isSelected ? 'text-emerald-200' : 'text-emerald-700'}>{mat.durabilityRating}</span>
                     </div>
                   </button>
                 );
@@ -752,7 +689,7 @@ const ProductConfigurator = ({ product, onOpenQuoteWithSpec, theme = 'light' }) 
             <p className={`text-xs mt-3 italic p-3 rounded-lg border ${
               isLight ? 'bg-white border-slate-200 text-neutral-600' : 'bg-white/5 border-white/5 text-neutral-400'
             }`}>
-              ℹ️ {materialObj.desc}
+              ℹ️ {materialObj.description}
             </p>
           </div>
 
@@ -826,28 +763,7 @@ const ProductConfigurator = ({ product, onOpenQuoteWithSpec, theme = 'light' }) 
                 isLight ? 'bg-white border-slate-200 shadow-xs' : 'bg-white/5 border-transparent'
               }`}>
                 <span className={isLight ? 'text-neutral-600' : 'text-neutral-400'}>Guaranteed Outdoor Lifespan</span>
-                <span className="font-bold text-emerald-700 font-mono">{materialObj.durabilityRating}</span>
-              </div>
-
-              {/* Pricing Estimate */}
-              <div className={`pt-4 border-t ${isLight ? 'border-slate-200' : 'border-white/10'}`}>
-                <div className="flex items-center justify-between mb-1">
-                  <span className={`text-xs ${isLight ? 'text-neutral-600' : 'text-neutral-400'}`}>Estimated Factory Pricing</span>
-                  <span className={`text-[10px] font-mono ${isLight ? 'text-neutral-500' : 'text-neutral-500'}`}>CIF / FOB Sialkot</span>
-                </div>
-                <div className="flex items-baseline justify-between">
-                  <div className={`text-3xl font-black font-heading ${
-                    isLight ? 'text-neutral-950' : 'text-white'
-                  }`}>
-                    ${calculations.estimatedPrice}
-                  </div>
-                  <div className={`text-[11px] font-mono ${isLight ? 'text-neutral-600' : 'text-neutral-400'}`}>
-                    {calculations.unitLabel}
-                  </div>
-                </div>
-                <div className={`text-[10px] mt-1 ${isLight ? 'text-neutral-500' : 'text-neutral-500'}`}>
-                  * Bulk container discounts automatically applied for volume orders
-                </div>
+                <span className="font-bold text-emerald-700 font-mono">{product.lifespan}</span>
               </div>
 
             </div>

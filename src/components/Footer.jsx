@@ -87,7 +87,7 @@ const Footer = ({ onOpenQuote, onNavigateProduct, onNavigateHome, onNavigateConf
               </li>
               <li>
                 <button 
-                  onClick={() => onNavigateProduct && onNavigateProduct('cricket-cage-hdpe')}
+                  onClick={() => onNavigateProduct && onNavigateProduct('cricket-cage')}
                   className="hover:text-red-400 transition-colors text-left cursor-pointer"
                 >
                   🏏 Cricket Cage Configurator
