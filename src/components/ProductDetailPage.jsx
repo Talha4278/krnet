@@ -377,9 +377,9 @@ const ProductDetailPage = ({
               <div className="w-8 h-8 rounded-xl bg-red-600/20 text-red-500 font-mono font-bold flex items-center justify-center text-sm border border-red-500/40">
                 01
               </div>
-              <h4 className="font-bold text-white text-sm font-heading">Virgin Polymer Compounding</h4>
+              <h4 className="font-bold text-white text-sm font-heading">Raw Material</h4>
               <p className="text-xs text-neutral-400 leading-relaxed font-light">
-                High-density polymers are compounded with high-grade carbon black UV masterbatch inhibitors for extreme weather resilience.
+                We select strong nylon, polyester or polyethylene yarn and check its quality, thickness and colour.
               </p>
             </div>
 
@@ -387,9 +387,9 @@ const ProductDetailPage = ({
               <div className="w-8 h-8 rounded-xl bg-red-600/20 text-red-500 font-mono font-bold flex items-center justify-center text-sm border border-red-500/40">
                 02
               </div>
-              <h4 className="font-bold text-white text-sm font-heading">Multi-Ply Core Braiding</h4>
+              <h4 className="font-bold text-white text-sm font-heading">Twine and Net Making</h4>
               <p className="text-xs text-neutral-400 leading-relaxed font-light">
-                Spun into 24-ply, 36-ply, or 48-ply braided cores on automated European braiding spindles to ensure zero internal voids.
+                The yarn is twisted or braided into tough twine, then knitted or knotted into mesh of the right size.
               </p>
             </div>
 
@@ -397,9 +397,9 @@ const ProductDetailPage = ({
               <div className="w-8 h-8 rounded-xl bg-red-600/20 text-red-500 font-mono font-bold flex items-center justify-center text-sm border border-red-500/40">
                 03
               </div>
-              <h4 className="font-bold text-white text-sm font-heading">Double-Knot & Hex Weaving</h4>
+              <h4 className="font-bold text-white text-sm font-heading">Cutting and Finishing</h4>
               <p className="text-xs text-neutral-400 leading-relaxed font-light">
-                Woven on high-precision looms with double-knot reinforcement and hand-finished selvage corners by master netmakers.
+                The net is cut to size for each sport. Borders, ropes and headbands are stitched on for strength.
               </p>
             </div>
 
@@ -407,9 +407,9 @@ const ProductDetailPage = ({
               <div className="w-8 h-8 rounded-xl bg-red-600/20 text-red-500 font-mono font-bold flex items-center justify-center text-sm border border-red-500/40">
                 04
               </div>
-              <h4 className="font-bold text-white text-sm font-heading">Thermal Tension Setting</h4>
+              <h4 className="font-bold text-white text-sm font-heading">Checking and Packing</h4>
               <p className="text-xs text-neutral-400 leading-relaxed font-light">
-                Nets undergo steam heat-setting under continuous longitudinal tension to lock knots permanently and prevent any play sag.
+                Every net is checked for size, strength and loose stitches, then folded, labelled and packed for delivery.
               </p>
             </div>
           </div>
