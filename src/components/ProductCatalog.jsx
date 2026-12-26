@@ -36,7 +36,7 @@ const ProductCatalog = ({ onNavigateToProduct, onOpenQuoteWithProduct }) => {
               Professional <span className="text-red-600">Product Range</span>
             </h2>
             <p className="text-neutral-600 text-xs sm:text-sm mt-2 max-w-xl font-light">
-              Explore dedicated product pages for detailed technical blueprints, lab certifications, and interactive 3D goal configurators.
+              Explore dedicated product pages for detailed technical blueprints and interactive 3D goal configurators.
             </p>
           </div>
 

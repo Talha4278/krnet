@@ -4,7 +4,7 @@ export const PRODUCTS = [
     name: 'Football Net',
     category: 'Football',
     configuratorType: 'football',
-    tagline: 'FIFA Tournament Grade 11-a-side & Academy Goal Netting',
+    tagline: 'Full-Size 11-a-side & Academy Goal Netting',
     meshType: 'Hexagonal Diamond',
     twineThickness: '5.0mm',
     material: 'Parachute / Polyester / Nylon',
@@ -16,12 +16,11 @@ export const PRODUCTS = [
       'https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=800&q=80',
       'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=800&q=80'
     ],
-    description: 'Engineered in Sialkot for FIFA international tournament standard goal posts. Heavy-duty 5.0mm high-tenacity braided cord resists maximum shot impact velocity up to 140 km/h without knot distortion or fiber breakdown.',
+    description: 'Made in Sialkot for full-size goal posts. Heavy-duty 5.0mm high-tenacity braided cord resists maximum shot impact velocity up to 140 km/h without knot distortion or fiber breakdown.',
     features: [
-      'Engineered for standard full-size 7.32m x 2.44m FIFA stadium frames and youth goals',
+      'Engineered for standard full-size 7.32m x 2.44m stadium frames and youth goals',
       'Dual-lock hexagonal mesh weave dissipates kinetic impact evenly across adjacent nodes',
-      'Reinforced 8mm overlocked braided border rope for sag-free attachment to goal tension bars',
-      'Compliant with FIFA Stadium Regulations and EN 748 Safety Standards'
+      'Reinforced 8mm overlocked braided border rope for sag-free attachment to goal tension bars'
     ],
     featured: true,
     specs: {
@@ -38,7 +37,7 @@ export const PRODUCTS = [
     configuratorOptions: {
       defaultDimensions: '11v11',
       dimensionPresets: [
-        { label: 'Full Size 11-a-side (FIFA Match)', width: 7.32, height: 2.44, depth: 1.80, id: '11v11' },
+        { label: 'Full Size 11-a-side', width: 7.32, height: 2.44, depth: 1.80, id: '11v11' },
         { label: 'Youth 9-a-side Goal', width: 6.40, height: 2.13, depth: 1.50, id: '9v9' },
         { label: 'Junior 7-a-side Goal', width: 4.88, height: 1.83, depth: 1.20, id: '7v7' },
         { label: 'Futsal / 5-a-side Goal', width: 3.00, height: 2.00, depth: 1.00, id: '5v5' },
@@ -47,7 +46,7 @@ export const PRODUCTS = [
       twineOptions: [
         { gauge: 3.5, label: '3.5mm Training Grade', multiplier: 0.85, breakKgf: 175 },
         { gauge: 4.0, label: '4.0mm Club Match Standard', multiplier: 1.0, breakKgf: 205 },
-        { gauge: 5.0, label: '5.0mm FIFA Stadium Pro (Default)', multiplier: 1.35, breakKgf: 240 },
+        { gauge: 5.0, label: '5.0mm Stadium Pro (Default)', multiplier: 1.35, breakKgf: 240 },
         { gauge: 6.0, label: '6.0mm Ultra Heavy Armor Cord', multiplier: 1.7, breakKgf: 310 }
       ],
       meshStyles: [
@@ -86,8 +85,7 @@ export const PRODUCTS = [
     features: [
       'Narrow 45mm x 45mm aperture guarantees zero ball pass-through even from sharp pull shots',
       'Specialized energy-dispersing braid dampens ball rebound to keep batting practice safe',
-      'Seamless one-piece roof and sidewall options to eliminate dangerous gap seams',
-      'ICC Academy specification approved for permanent outdoor frames and indoor batting cages'
+      'Seamless one-piece roof and sidewall options to eliminate dangerous gap seams'
     ],
     featured: true,
     specs: {

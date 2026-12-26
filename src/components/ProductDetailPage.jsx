@@ -195,7 +195,7 @@ const ProductDetailPage = ({
               {product.features && (
                 <div className="space-y-2.5 pt-2">
                   <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-200">
-                    Engineering Highlights & Tournament Compliance
+                    Key Features
                   </h4>
                   <div className="space-y-2">
                     {product.features.map((feat, idx) => (
@@ -308,7 +308,7 @@ const ProductDetailPage = ({
               </h3>
             </div>
             <span className="text-xs font-mono text-neutral-600">
-              ISO 9001:2015 & Sialkot QC Verified
+              Made in Sialkot
             </span>
           </div>
 

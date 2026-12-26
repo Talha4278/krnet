@@ -7,7 +7,7 @@ const Footer = ({ onOpenQuote, onNavigateProduct, onNavigateHome, onNavigateConf
     <footer className="bg-neutral-950 text-neutral-400 pt-16 pb-12 border-t border-white/10 relative overflow-hidden">
       <div className="container mx-auto px-6 relative z-10">
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           
           {/* Brand Col (2 cols) */}
           <div className="lg:col-span-2 space-y-4">
@@ -123,27 +123,6 @@ const Footer = ({ onOpenQuote, onNavigateProduct, onNavigateHome, onNavigateConf
                 </button>
               </li>
             </ul>
-          </div>
-
-          {/* Compliance & Quality */}
-          <div className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white font-heading">
-              Quality Compliance
-            </h4>
-            <div className="space-y-2 text-[11px] font-mono">
-              <div className="p-2 rounded bg-white/5 border border-white/5 text-neutral-300">
-                ✓ ISO 9001:2015 Quality Mgmt
-              </div>
-              <div className="p-2 rounded bg-white/5 border border-white/5 text-neutral-300">
-                ✓ FIFA Goal Dimension Rated
-              </div>
-              <div className="p-2 rounded bg-white/5 border border-white/5 text-neutral-300">
-                ✓ ICC Cricket Net Approved
-              </div>
-              <div className="p-2 rounded bg-white/5 border border-white/5 text-neutral-300">
-                ✓ FIH Field Hockey Certified
-              </div>
-            </div>
           </div>
 
         </div>
