@@ -162,7 +162,7 @@ const HeroSection = ({ onOpenQuote, onExploreCatalog, onNavigateProduct }) => {
 
       {/* Bottom Metrics Counter Bar */}
       <div className="relative z-20 w-full border-t border-white/10 bg-neutral-950/80 backdrop-blur-lg py-6">
-        <div className="container mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <div className="container mx-auto px-6 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
           <div className="flex flex-col">
             <span className="text-2xl md:text-3xl font-extrabold text-white font-heading">40+ YEARS</span>
             <span className="text-xs text-neutral-400 uppercase tracking-widest">Sialkot Craftsmanship</span>
@@ -174,10 +174,6 @@ const HeroSection = ({ onOpenQuote, onExploreCatalog, onNavigateProduct }) => {
           <div className="flex flex-col">
             <span className="text-2xl md:text-3xl font-extrabold text-white font-heading">2mm to 6mm</span>
             <span className="text-xs text-neutral-400 uppercase tracking-widest">Cord Gauge Options</span>
-          </div>
-          <div className="flex flex-col">
-            <span className="text-2xl md:text-3xl font-extrabold text-emerald-400 font-heading">ISO 9001:2015</span>
-            <span className="text-xs text-neutral-400 uppercase tracking-widest">Certified Production</span>
           </div>
         </div>
       </div>

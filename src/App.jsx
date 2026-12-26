@@ -4,7 +4,6 @@ import HeroSection from './components/HeroSection';
 import ProductCatalog from './components/ProductCatalog';
 import ProductDetailPage from './components/ProductDetailPage';
 import Model3DShowcase from './components/Model3DShowcase';
-import ExportShowcase from './components/ExportShowcase';
 import QuoteModal from './components/QuoteModal';
 import Configurator from './components/Configurator';
 import Footer from './components/Footer';
@@ -138,9 +137,6 @@ function App() {
             <Configurator 
               onOpenQuoteWithSpec={(specData) => handleOpenQuote(specData)}
             />
-
-            {/* 4. Global Manufacturing & Export Showcase (Original Dark Section) */}
-            <ExportShowcase />
           </>
         ) : (
           /* Dedicated Product Page with Sport-Tailored Configurator */

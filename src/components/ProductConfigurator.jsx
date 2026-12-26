@@ -552,7 +552,7 @@ const ProductConfigurator = ({ product, onOpenQuoteWithSpec, theme = 'light' }) 
                         isLight ? 'bg-white text-neutral-900 border-slate-300' : 'bg-neutral-900 text-white border-white/15'
                       }`}
                     >
-                      <option value="45mm">45mm ICC Regulation Square</option>
+                      <option value="45mm">45mm Standard Square</option>
                       <option value="40mm">40mm Anti-Ball Pocketing Weave</option>
                     </select>
                   </div>

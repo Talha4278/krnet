@@ -123,23 +123,6 @@ const Navbar = ({ onOpenQuote, onNavigateHome, onNavigateCatalog, onNavigateProd
               </div>
             )}
           </div>
-
-          <a 
-            href="#export" 
-            onClick={(e) => {
-              if (currentView !== 'home') {
-                e.preventDefault();
-                onNavigateHome();
-                setTimeout(() => {
-                  const el = document.getElementById('export');
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
-                }, 100);
-              }
-            }}
-            className="hover:text-red-500 transition-colors font-mono text-red-400"
-          >
-            Sialkot Export
-          </a>
         </div>
 
         {/* Desktop Right Action */}
@@ -208,24 +191,6 @@ const Navbar = ({ onOpenQuote, onNavigateHome, onNavigateCatalog, onNavigateProd
               ))}
             </div>
           </div>
-
-          <a
-            href="#export"
-            onClick={(e) => {
-              setMobileMenuOpen(false);
-              if (currentView !== 'home') {
-                e.preventDefault();
-                onNavigateHome();
-                setTimeout(() => {
-                  const el = document.getElementById('export');
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
-                }, 100);
-              }
-            }}
-            className="block text-sm font-bold text-red-400 pt-2"
-          >
-            Global Export & Heritage
-          </a>
 
           <button
             onClick={() => {
