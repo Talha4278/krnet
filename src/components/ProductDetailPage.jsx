@@ -301,7 +301,7 @@ const ProductDetailPage = ({
             <div>
               <div className="inline-flex items-center gap-2 text-red-700 text-xs font-bold uppercase tracking-widest font-mono">
                 <Layers className="w-3.5 h-3.5" />
-                <span>Lab Certified Specification Sheet</span>
+                <span>Specification Sheet</span>
               </div>
               <h3 className="text-2xl sm:text-3xl font-bold uppercase font-heading text-neutral-950">
                 Technical Blueprint & Performance Matrix

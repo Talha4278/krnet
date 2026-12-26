@@ -18,7 +18,7 @@ const ProductCatalog = ({ onNavigateToProduct, onOpenQuoteWithProduct }) => {
     'hockey-impact-pro',
     'padel-court-pro-net',
     'golf-baffle-impact-cage',
-    'safety-industrial-fall-arrest'
+    'safety-industrial'
   ];
 
   return (

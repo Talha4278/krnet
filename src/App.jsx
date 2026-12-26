@@ -11,7 +11,10 @@ import Footer from './components/Footer';
 import { PRODUCTS } from './data/products';
 
 // Keeps old shared links working
-const RENAMED_PRODUCT_IDS = { 'cricket-cage-hdpe': 'cricket-cage' };
+const RENAMED_PRODUCT_IDS = {
+  'cricket-cage-hdpe': 'cricket-cage',
+  'safety-industrial-fall-arrest': 'safety-industrial'
+};
 
 function App() {
   const [currentView, setCurrentView] = useState('home'); // 'home' | 'product'

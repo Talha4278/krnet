@@ -387,11 +387,11 @@ export const PRODUCTS = [
     }
   },
   {
-    id: 'safety-industrial-fall-arrest',
+    id: 'safety-industrial',
     name: 'Safety Net',
     category: 'Safety',
     configuratorType: 'safety',
-    tagline: 'EN 1263-1 Standard Heavy-Duty Construction & Warehouse Fall Catch System',
+    tagline: 'Heavy-Duty Netting for Construction & Warehouse Debris',
     meshType: 'High-Energy Absorption Knotted Grid',
     twineThickness: '5.0mm - 6.0mm High Tensile',
     material: 'Parachute / Polyester',
@@ -402,17 +402,14 @@ export const PRODUCTS = [
       'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80',
       'https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=800&q=80'
     ],
-    description: 'Certified industrial safety netting engineered in Sialkot according to EN 1263-1 (System S) standards. Designed for personnel fall arrest on high-rise construction sites, bridge building, scaffolding, and warehouse rack fall protection.',
+    description: 'Industrial netting made in Sialkot to help contain debris, tools and loose materials on construction sites, bridges, scaffolding and warehouse racks.',
     features: [
-      'Certified under EN 1263-1 / OSHA standards for personnel fall-arrest up to 6m drop height',
-      '12mm heavy braided perimeter border rope with minimum 30 kN breaking load',
-      'Energy-dissipating knot construction decelerates falling masses smoothly without sudden shock rebound',
-      'Optional micro-debris overlay mesh (20mm) prevents hand tools and rubble from falling through',
-      'Includes tracking test cords for mandatory annual elongation and tensile safety audits'
+      '12mm heavy braided perimeter border rope',
+      'Optional micro-debris overlay mesh (20mm) for hand tools and rubble'
     ],
     featured: true,
     specs: {
-      meshSize: '60mm / 100mm Certified Apertures',
+      meshSize: '60mm / 100mm Apertures',
       knotType: 'High Tensile Double Knotted Machine Weave',
       colors: ['Safety Blue with Red Border', 'High-Vis Orange', 'Industrial Black'],
       dimensions: '5m x 10m / 7m x 15m / Custom Rig Spans',
@@ -420,7 +417,7 @@ export const PRODUCTS = [
       temperatureRange: '-35°C to +80°C',
       knotBreakingStrength: '350+ kgf (3.43 kN per strand)',
       cordConstruction: 'High-Tenacity Multi-Filament Core',
-      borderRope: '12.0mm Heavy Braided Rope with Tested 30 kN Break Load'
+      borderRope: '12.0mm Heavy Braided Rope'
     },
     configuratorOptions: {
       defaultDimensions: 'system-s-10',
@@ -432,12 +429,12 @@ export const PRODUCTS = [
       ],
       twineOptions: [
         { gauge: 4.5, label: '4.5mm Debris & Material Catch', multiplier: 0.85, breakKgf: 260 },
-        { gauge: 5.0, label: '5.0mm EN 1263-1 Standard Personnel Fall (Default)', multiplier: 1.0, breakKgf: 350 },
+        { gauge: 5.0, label: '5.0mm Standard Industrial Net (Default)', multiplier: 1.0, breakKgf: 350 },
         { gauge: 6.0, label: '6.0mm Heavy Armored Offshore Safety Net', multiplier: 1.35, breakKgf: 440 }
       ],
       meshStyles: [
-        { id: '60mm', label: '60mm Heavy Personnel Fall Arrest', defaultAperture: 60 },
-        { id: '100mm', label: '100mm EN 1263-1 System S', defaultAperture: 100 }
+        { id: '60mm', label: '60mm Heavy Industrial Square', defaultAperture: 60 },
+        { id: '100mm', label: '100mm Standard Industrial Square', defaultAperture: 100 }
       ],
       colors: ['Safety Blue with Red Border', 'High-Vis Orange', 'Industrial Black'],
       materials: ['parachute', 'polyester']
@@ -445,7 +442,7 @@ export const PRODUCTS = [
     b2bInfo: {
       moq: '150 Square Meters / Custom Rig Packs',
       leadTime: '8-12 Business Days',
-      cartonPackaging: 'Baled in heavy waterproof export wrapping with safety test tags',
+      cartonPackaging: 'Baled in heavy waterproof export wrapping',
       palletCapacity: '1,000 Square Meters per container pallet',
       shipping: 'By ship or by air'
     }

@@ -8,7 +8,7 @@ const BALL_TO_PRODUCT_MAP = {
   hockey: { id: 'hockey-impact-pro', name: 'Hockey Net' },
   padel: { id: 'padel-court-pro-net', name: 'Padel Net' },
   golf: { id: 'golf-baffle-impact-cage', name: 'Golf Net' },
-  safety: { id: 'safety-industrial-fall-arrest', name: 'Safety Net' }
+  safety: { id: 'safety-industrial', name: 'Safety Net' }
 };
 
 const HeroSection = ({ onOpenQuote, onExploreCatalog, onNavigateProduct }) => {
