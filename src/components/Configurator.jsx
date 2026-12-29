@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { PRODUCTS, MATERIALS } from '../data/products';
+import RealNetPreview from './RealNetPreview';
 import { ChevronRight, Layers, Circle, Target, Sparkles, Shield } from 'lucide-react';
 
 const sports = [
@@ -237,7 +238,7 @@ export default function Configurator({ onOpenQuoteWithSpec }) {
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
                     <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-neutral-400">
-                      Live CAD Mesh Preview
+                      Live Net Preview
                     </span>
                   </div>
 
@@ -254,69 +255,70 @@ export default function Configurator({ onOpenQuoteWithSpec }) {
                   </span>
                 </div>
 
-                {/* SVG Visualizer Area */}
-                <div className="flex flex-1 flex-col items-center justify-center py-6">
-                  <div className="relative w-full max-w-md">
-                    <svg
-                      viewBox="0 0 300 200"
-                      className="w-full h-auto rounded-xl transition-all duration-300"
-                      style={{ 
-                        filter: `drop-shadow(0 0 20px ${activeMaterial.color}35)` 
-                      }}
-                    >
-                      <defs>
-                        <pattern
-                          id="netConfigPattern"
-                          width={Math.max(6, meshSize / 5)}
-                          height={Math.max(6, meshSize / 5)}
-                          patternUnits="userSpaceOnUse"
+                {/* Net preview (flat drawing only where 3D is not supported) */}
+                <div className="flex flex-1 flex-col items-center justify-center pb-6">
+                  <RealNetPreview
+                    twine={twine}
+                    mesh={meshSize}
+                    material={materialKey}
+                    sport={sport}
+                    fallback={
+                        <svg
+                          viewBox="0 0 300 200"
+                          className="w-full h-auto rounded-xl transition-all duration-300"
+                          style={{ 
+                            filter: `drop-shadow(0 0 20px ${activeMaterial.color}35)` 
+                          }}
                         >
-                          <path
-                            d={`M 0 0 L ${Math.max(6, meshSize / 5)} 0 M 0 0 L 0 ${Math.max(6, meshSize / 5)}`}
-                            stroke={activeMaterial.color}
-                            strokeWidth={twineVisualWidth}
-                            fill="none"
-                            opacity={0.8}
+                          <defs>
+                            <pattern
+                              id="netConfigPattern"
+                              width={Math.max(6, meshSize / 5)}
+                              height={Math.max(6, meshSize / 5)}
+                              patternUnits="userSpaceOnUse"
+                            >
+                              <path
+                                d={`M 0 0 L ${Math.max(6, meshSize / 5)} 0 M 0 0 L 0 ${Math.max(6, meshSize / 5)}`}
+                                stroke={activeMaterial.color}
+                                strokeWidth={twineVisualWidth}
+                                fill="none"
+                                opacity={0.8}
+                              />
+                            </pattern>
+                          </defs>
+
+                          {/* Goal/Barrier Frame Outline */}
+                          <rect
+                            x="12"
+                            y="12"
+                            width="276"
+                            height="176"
+                            rx="8"
+                            fill="#0c0c10"
+                            stroke="#26262e"
+                            strokeWidth="3"
                           />
-                        </pattern>
-                      </defs>
 
-                      {/* Goal/Barrier Frame Outline */}
-                      <rect
-                        x="12"
-                        y="12"
-                        width="276"
-                        height="176"
-                        rx="8"
-                        fill="#0c0c10"
-                        stroke="#26262e"
-                        strokeWidth="3"
-                      />
+                          {/* Dynamic Net Pattern Fill */}
+                          <rect
+                            x="20"
+                            y="20"
+                            width="260"
+                            height="160"
+                            rx="4"
+                            fill="url(#netConfigPattern)"
+                            stroke={activeMaterial.color}
+                            strokeWidth="2.5"
+                          />
 
-                      {/* Dynamic Net Pattern Fill */}
-                      <rect
-                        x="20"
-                        y="20"
-                        width="260"
-                        height="160"
-                        rx="4"
-                        fill="url(#netConfigPattern)"
-                        stroke={activeMaterial.color}
-                        strokeWidth="2.5"
-                      />
-
-                      {/* Corner Bracket Details */}
-                      <path d="M 16 26 L 16 16 L 26 16" stroke="#52525b" strokeWidth="2.5" fill="none" />
-                      <path d="M 284 26 L 284 16 L 274 16" stroke="#52525b" strokeWidth="2.5" fill="none" />
-                      <path d="M 16 174 L 16 184 L 26 184" stroke="#52525b" strokeWidth="2.5" fill="none" />
-                      <path d="M 284 174 L 284 184 L 274 184" stroke="#52525b" strokeWidth="2.5" fill="none" />
-                    </svg>
-
-                    {/* Scale Badge Overlay */}
-                    <div className="absolute bottom-3 right-5 rounded-md bg-neutral-950/80 px-2.5 py-1 text-[10px] font-mono text-neutral-400 border border-white/10 backdrop-blur-sm">
-                      Scale: 1:{Math.round(meshSize / 10)}
-                    </div>
-                  </div>
+                          {/* Corner Bracket Details */}
+                          <path d="M 16 26 L 16 16 L 26 16" stroke="#52525b" strokeWidth="2.5" fill="none" />
+                          <path d="M 284 26 L 284 16 L 274 16" stroke="#52525b" strokeWidth="2.5" fill="none" />
+                          <path d="M 16 174 L 16 184 L 26 184" stroke="#52525b" strokeWidth="2.5" fill="none" />
+                          <path d="M 284 174 L 284 184 L 274 184" stroke="#52525b" strokeWidth="2.5" fill="none" />
+                        </svg>
+                    }
+                  />
 
                   {/* Calculated Engineering Specs Pill */}
                   <div className="mt-4 flex items-center gap-4 text-xs font-mono text-neutral-400">
